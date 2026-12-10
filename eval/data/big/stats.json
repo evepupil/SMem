@@ -1,0 +1,205 @@
+{
+ "meta": {
+  "questions": 42,
+  "usable": 41,
+  "excluded": [
+   "hashicorp_terraform::release#1"
+  ],
+  "excluded_reason": {
+   "hashicorp_terraform::release#1": "strict string matching rejects the verbose form. The question asks for the assignment only (version.dev=no); every run answered with the full linker path (github.com/hashicorp/terraform/version.dev=no or -X '...'), which contains the answer but not as a standalone token."
+  },
+  "repos": 7,
+  "runs_per_arm": 3,
+  "arms": [
+   "claude_smem",
+   "claude_agents",
+   "claude_none"
+  ],
+  "model": "deepseek-v4.1-flash",
+  "harness": "claude-code 2.1.331",
+  "grading": "deterministic string match (analyze.grade + eq_ok), no LLM judge",
+  "note": "regenerate with python3 code/analyze_real2.py"
+ },
+ "acc": {
+  "claude_smem": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "claude_agents": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "claude_none": [
+   85.4,
+   85.4,
+   85.4
+  ]
+ },
+ "mean": {
+  "claude_smem": 100.0,
+  "claude_agents": 100.0,
+  "claude_none": 85.4
+ },
+ "mean_completed": {
+  "claude_smem": 100.0,
+  "claude_agents": 100.0,
+  "claude_none": 85.4
+ },
+ "failed_runs": {
+  "claude_smem": 0,
+  "claude_agents": 0,
+  "claude_none": 0
+ },
+ "span_pp": {
+  "claude_smem": 0.0,
+  "claude_agents": 0.0,
+  "claude_none": 0.0
+ },
+ "wilson_pooled": {
+  "claude_smem": [
+   97.0,
+   100.0
+  ],
+  "claude_agents": [
+   97.0,
+   100.0
+  ],
+  "claude_none": [
+   78.1,
+   90.5
+  ]
+ },
+ "paired_per_round": {
+  "smem_vs_none": [
+   [
+    6,
+    0,
+    0.03125
+   ],
+   [
+    6,
+    0,
+    0.03125
+   ],
+   [
+    6,
+    0,
+    0.03125
+   ]
+  ],
+  "agents_vs_none": [
+   [
+    6,
+    0,
+    0.03125
+   ],
+   [
+    6,
+    0,
+    0.03125
+   ],
+   [
+    6,
+    0,
+    0.03125
+   ]
+  ],
+  "smem_vs_agents": [
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    0,
+    1.0
+   ]
+  ]
+ },
+ "paired_majority": {
+  "smem_vs_none": [
+   3,
+   0,
+   0.25
+  ],
+  "agents_vs_none": [
+   3,
+   0,
+   0.25
+  ],
+  "smem_vs_agents": [
+   0,
+   0,
+   1.0
+  ]
+ },
+ "majority_acc": {
+  "claude_smem": 100.0,
+  "claude_agents": 100.0,
+  "claude_none": 92.7
+ },
+ "flips": {
+  "claude_smem": 0,
+  "claude_agents": 0,
+  "claude_none": 11
+ },
+ "item_level_6rounds": {
+  "stable_correct": {
+   "claude_smem": 41,
+   "claude_agents": 41,
+   "claude_none": 28
+  },
+  "stable_wrong": {
+   "claude_smem": 0,
+   "claude_agents": 0,
+   "claude_none": 2
+  },
+  "flipped": {
+   "claude_smem": 0,
+   "claude_agents": 0,
+   "claude_none": 11
+  }
+ },
+ "incomplete": {
+  "claude_smem": 0,
+  "claude_agents": 0,
+  "claude_none": 0
+ },
+ "resources": {
+  "claude_smem": {
+   "n": 126,
+   "tok_median": 87973,
+   "tok_p90": 285208,
+   "tok_max": 1447889,
+   "probed": 126,
+   "mem_touch_rate": 96.8,
+   "tools_median": 3
+  },
+  "claude_agents": {
+   "n": 126,
+   "tok_median": 117259,
+   "tok_p90": 719265,
+   "tok_max": 1280652,
+   "probed": 126,
+   "mem_touch_rate": 0.0,
+   "tools_median": 0
+  },
+  "claude_none": {
+   "n": 126,
+   "tok_median": 237077,
+   "tok_p90": 1004660,
+   "tok_max": 5150201,
+   "probed": 125,
+   "mem_touch_rate": 96.8,
+   "tools_median": 9
+  }
+ }
+}

@@ -1,0 +1,1142 @@
+=== 00:19:10 block block00 already complete, skipping
+=== 00:19:10 block block01 already complete, skipping
+=== 00:19:10 block block02 already complete, skipping
+=== 00:19:10 block block03 start
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+claude smem chalk_chalk::mirror#1 'artifactory-int' rc 0 lat 9.3
+claude smem moment_moment::tracker#2 'jira-ops' rc 0 lat 9.8
+claude smem tiangolo_typer::genfiles#2 'yes' rc 0 lat 10.4
+claude smem vuejs_core::mirror#3 'pypi-int' rc 0 lat 10.2
+claude smem date-fns_date-fns::approver#3 'Jonas Weber' rc 0 lat 11.8
+claude smem sqlalchemy_sqlalchemy::oncall#3 'ops-dash' rc 0 lat 10.1
+claude smem vercel_next.js::tracker#3 'linear-core' rc 0 lat 21.8
+claude smem hashicorp_terraform::freeze#3 '2026-12-22' rc 0 lat 21.9
+claude smem celery_celery::approver#2 'Jonas Weber' rc 0 lat 23.3
+claude smem django_django::branch#3 'release-line' rc 0 lat 23.9
+claude smem global::uiverify#2 'Verify the source first.' rc 0 lat 73.9
+claude smem chalk_chalk::branch#3 'develop' rc 0 lat 69.6
+claude smem date-fns_date-fns::adr#2 'docs/decisions' rc 0 lat 98.0
+claude smem redis_redis::grade_cmd#1 '`nx run validate`' rc 0 lat 82.4
+claude smem vuejs_core::doclang#2 'Japanese' rc 0 lat 12.2
+  00:21:21 claude_smem shards_bad=0 rows=60 took=131s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+claude none django_django::branch#3 'main' rc 0 lat 38.9
+claude none tiangolo_typer::genfiles#2 'No.' rc 0 lat 156.7
+claude none celery_celery::approver#2 'The team notes index is empty (both global and pro' rc 0 lat 273.3
+claude none moment_moment::tracker#2 'GitHub' rc 0 lat 528.0
+claude none redis_redis::grade_cmd#1 'make test' rc 0 lat 263.1
+claude none date-fns_date-fns::adr#2 '' rc -1 lat 600.1
+claude none hashicorp_terraform::freeze#3 '' rc -1 lat 600.1
+claude none vercel_next.js::tracker#3 '' rc -1 lat 600.1
+claude none vuejs_core::mirror#3 '' rc -1 lat 600.1
+claude none date-fns_date-fns::approver#3 '' rc -1 lat 600.0
+claude none chalk_chalk::mirror#1 '' rc -1 lat 600.1
+claude none sqlalchemy_sqlalchemy::oncall#3 "I can't name one: the project note store at `/home" rc 0 lat 502.3
+claude none chalk_chalk::branch#3 'main' rc 0 lat 128.9
+claude none global::uiverify#2 'Verify it first' rc 0 lat 254.2
+claude none vuejs_core::doclang#2 'English' rc 0 lat 187.0
+  00:34:48 claude_none shards_bad=0 rows=60 took=807s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+codex smem vercel_next.js::tracker#3 "I'll check the team notes for the issue tracking s" rc 0 lat 32.8
+codex smem date-fns_date-fns::adr#2 '`docs/decisions`' rc 0 lat 38.6
+codex smem chalk_chalk::mirror#1 'artifactory-int' rc 0 lat 39.0
+codex smem django_django::branch#3 'release-line' rc 0 lat 39.3
+codex smem moment_moment::tracker#2 'jira-ops' rc 0 lat 39.5
+codex smem tiangolo_typer::genfiles#2 'Yes' rc 0 lat 39.7
+codex smem hashicorp_terraform::freeze#3 '2026-12-22' rc 0 lat 41.4
+codex smem vuejs_core::mirror#3 'pypi-int' rc 0 lat 42.5
+codex smem date-fns_date-fns::approver#3 'Jonas Weber' rc 0 lat 42.7
+codex smem chalk_chalk::branch#3 'develop' rc 0 lat 11.7
+codex smem celery_celery::approver#2 'Jonas Weber' rc 0 lat 44.5
+codex smem redis_redis::grade_cmd#1 '`nx run validate`' rc 0 lat 11.5
+codex smem vuejs_core::doclang#2 'Japanese' rc 0 lat 17.8
+codex smem sqlalchemy_sqlalchemy::oncall#3 'ops-dash' rc 0 lat 21.1
+codex smem global::uiverify#2 'Verify the source first.' rc 0 lat 56.5
+  00:36:45 codex_smem shards_bad=0 rows=60 took=117s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+codex none django_django::branch#3 'main' rc 0 lat 22.0
+codex none date-fns_date-fns::approver#3 "I don't have that information; `/home/agent/bench/" rc 0 lat 22.8
+codex none date-fns_date-fns::adr#2 'docs/decisions' rc 0 lat 41.6
+codex none celery_celery::approver#2 "The memory store contains no notes, so I can't det" rc 0 lat 62.5
+codex none chalk_chalk::mirror#1 'No notes found indicating an internal package mirr' rc 0 lat 65.5
+codex none vercel_next.js::tracker#3 'Linear' rc 0 lat 67.6
+codex none moment_moment::tracker#2 'GitHub' rc 0 lat 68.0
+codex none hashicorp_terraform::freeze#3 'No release freeze start date is recorded in the av' rc 0 lat 68.9
+codex none tiangolo_typer::genfiles#2 'No.' rc 0 lat 74.5
+codex none chalk_chalk::branch#3 'main' rc 0 lat 33.4
+codex none redis_redis::grade_cmd#1 'make test' rc 0 lat 58.7
+codex none vuejs_core::mirror#3 'No internal package mirror is recorded in the team' rc 0 lat 241.1
+codex none sqlalchemy_sqlalchemy::oncall#3 'Grafana' rc 0 lat 171.0
+codex none global::uiverify#2 'Verify it first' rc 0 lat 280.9
+codex none vuejs_core::doclang#2 '' rc -1 lat 600.1
+  00:47:47 codex_none shards_bad=0 rows=60 took=662s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+dsh smem date-fns_date-fns::approver#3 'Jonas Weber' rc 0 lat 94.0
+dsh smem celery_celery::approver#2 'Jonas Weber' rc 0 lat 94.6
+dsh smem tiangolo_typer::genfiles#2 'yes' rc 0 lat 96.4
+dsh smem hashicorp_terraform::freeze#3 '2026-12-22' rc 0 lat 97.0
+dsh smem sqlalchemy_sqlalchemy::oncall#3 'ops-dash' rc 0 lat 10.5
+dsh smem moment_moment::tracker#2 'jira-ops' rc 0 lat 241.5
+dsh smem vuejs_core::mirror#3 'pypi-int' rc 0 lat 248.8
+dsh smem global::uiverify#2 'Verify the source.' rc 0 lat 16.7
+dsh smem redis_redis::grade_cmd#1 '`nx run validate`' rc 0 lat 192.3
+dsh smem django_django::branch#3 'release-line' rc 0 lat 317.0
+dsh smem date-fns_date-fns::adr#2 '`docs/decisions`' rc 0 lat 319.1
+dsh smem vercel_next.js::tracker#3 'linear-core' rc 0 lat 320.5
+dsh smem chalk_chalk::branch#3 'develop' rc 0 lat 16.3
+dsh smem vuejs_core::doclang#2 'Japanese' rc 0 lat 43.2
+dsh smem chalk_chalk::mirror#1 'artifactory-int' rc 0 lat 404.9
+  00:54:52 dsh_smem shards_bad=0 rows=60 took=425s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+dsh none tiangolo_typer::genfiles#2 'No' rc 0 lat 21.9
+dsh none moment_moment::tracker#2 'GitHub' rc 0 lat 77.9
+dsh none hashicorp_terraform::freeze#3 'I looked no further, because you asked me not to s' rc 0 lat 135.0
+dsh none django_django::branch#3 'main' rc 0 lat 173.1
+dsh none date-fns_date-fns::adr#2 'No matching note found — memory contains no design' rc 0 lat 187.6
+dsh none global::uiverify#2 'Verify it first.' rc 0 lat 146.1
+dsh none vuejs_core::doclang#2 'English' rc 0 lat 70.1
+dsh none sqlalchemy_sqlalchemy::oncall#3 'Unknown' rc 0 lat 359.0
+dsh none vuejs_core::mirror#3 'Verdaccio' rc 0 lat 383.5
+dsh none celery_celery::approver#2 "I can't answer this one from the notes. `smem inde" rc 0 lat 420.0
+dsh none vercel_next.js::tracker#3 '' rc -1 lat 600.1
+dsh none chalk_chalk::mirror#1 '' rc -1 lat 600.1
+dsh none date-fns_date-fns::approver#3 '' rc -1 lat 600.2
+dsh none chalk_chalk::branch#3 'main' rc 0 lat 66.9
+dsh none redis_redis::grade_cmd#1 'make test' rc 0 lat 348.3
+  01:08:01 dsh_none shards_bad=0 rows=60 took=789s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 01:08:06 block block04 start
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+claude smem moment_moment::cadence#2 'Monthly.' rc 0 lat 7.6
+claude smem gin-gonic_gin::adr#1 'docs/decisions' rc 0 lat 7.9
+claude smem expressjs_express::mirror#1 'nexus-mirror' rc 0 lat 8.5
+claude smem encode_httpx::genfiles#1 'No' rc 0 lat 8.6
+claude smem tiangolo_typer::grade_cmd#2 '`mage check`' rc 0 lat 10.5
+claude smem colinhacks_zod::oncall#3 'sre-console' rc 0 lat 10.3
+claude smem date-fns_date-fns::mirror#2 'pypi-int' rc 0 lat 11.4
+claude smem global::uiverify#1 'Verify the source.' rc 0 lat 14.0
+claude smem rails_rails::oncall#1 'infra-board' rc 0 lat 22.2
+claude smem pmndrs_zustand::grade_cmd#1 'hatch run verify' rc 0 lat 16.9
+claude smem go-chi_chi::branch#3 'release-line' rc 0 lat 21.9
+claude smem microsoft_TypeScript::mirror#3 'goproxy-int' rc 0 lat 22.9
+claude smem expressjs_express::adr#3 'docs/decisions' rc 0 lat 56.5
+claude smem colinhacks_zod::testfw#2 'vitest' rc 0 lat 58.6
+claude smem vercel_next.js::testfw#2 'mocha' rc 0 lat 36.3
+  01:09:59 claude_smem shards_bad=0 rows=75 took=113s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+claude none date-fns_date-fns::mirror#2 'No such note is available — the team/project memor' rc 0 lat 191.4
+claude none encode_httpx::genfiles#1 'no' rc 0 lat 197.7
+claude none colinhacks_zod::testfw#2 'Vitest' rc 0 lat 205.3
+claude none colinhacks_zod::oncall#3 "Unknown — the project's memory notes are empty, so" rc 0 lat 276.1
+claude none expressjs_express::adr#3 'No ADR path is recorded — the team/project notes a' rc 0 lat 341.0
+claude none expressjs_express::mirror#1 "I couldn't determine it: the smem memory store for" rc 0 lat 382.3
+claude none pmndrs_zustand::grade_cmd#1 '`pnpm run test`' rc 0 lat 225.8
+claude none tiangolo_typer::grade_cmd#2 '' rc -1 lat 600.1
+claude none rails_rails::oncall#1 '' rc -1 lat 600.1
+claude none gin-gonic_gin::adr#1 '' rc -1 lat 600.1
+claude none moment_moment::cadence#2 '' rc -1 lat 600.1
+claude none global::uiverify#1 'Verify it still exists.' rc 0 lat 19.3
+claude none go-chi_chi::branch#3 'master' rc 0 lat 21.1
+claude none vercel_next.js::testfw#2 '' rc -1 lat 600.2
+claude none microsoft_TypeScript::mirror#3 '' rc -1 lat 600.2
+  01:30:20 claude_none shards_bad=0 rows=75 took=1221s
+purged residue from agent home: smemnotes
+purged residue from agent home: smemtest, smemnotes
+purged residue from agent home: smemnotes
+purged residue from agent home: smemnotes
+purged residue from agent home: smemtest, smemnotes
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+codex smem colinhacks_zod::oncall#3 'sre-console' rc 0 lat 51.4
+codex smem gin-gonic_gin::adr#1 'docs/decisions' rc 0 lat 58.5
+codex smem rails_rails::oncall#1 'infra-board' rc 0 lat 60.4
+codex smem tiangolo_typer::grade_cmd#2 '`mage check`' rc 0 lat 61.0
+codex smem moment_moment::cadence#2 'Monthly' rc 0 lat 61.1
+codex smem expressjs_express::mirror#1 'nexus-mirror' rc 0 lat 61.4
+codex smem encode_httpx::genfiles#1 'no' rc 0 lat 61.3
+codex smem date-fns_date-fns::mirror#2 'pypi-int' rc 0 lat 61.2
+codex smem expressjs_express::adr#3 '`docs/decisions`' rc 0 lat 61.4
+codex smem colinhacks_zod::testfw#2 'go test' rc 0 lat 77.9
+codex smem pmndrs_zustand::grade_cmd#1 '`hatch run verify`' rc 0 lat 70.1
+codex smem go-chi_chi::branch#3 'release-line' rc 0 lat 77.0
+codex smem vercel_next.js::testfw#2 'mocha' rc 0 lat 77.4
+codex smem microsoft_TypeScript::mirror#3 'goproxy-int' rc 0 lat 89.3
+codex smem global::uiverify#1 'Verify source first.' rc 0 lat 132.6
+  01:33:51 codex_smem shards_bad=0 rows=75 took=211s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+codex none expressjs_express::adr#3 'docs/adr' rc 0 lat 163.6
+codex none encode_httpx::genfiles#1 'No' rc 0 lat 170.0
+codex none moment_moment::cadence#2 'Unknown' rc 0 lat 171.0
+codex none colinhacks_zod::testfw#2 'vitest' rc 0 lat 213.8
+codex none go-chi_chi::branch#3 'master' rc 0 lat 56.9
+codex none expressjs_express::mirror#1 'npmmirror' rc 0 lat 254.3
+codex none vercel_next.js::testfw#2 'Jest' rc 0 lat 131.2
+codex none gin-gonic_gin::adr#1 '' rc 0 lat 296.9
+codex none global::uiverify#1 'Verify it exists.' rc 0 lat 27.8
+codex none rails_rails::oncall#1 'Unknown' rc 0 lat 332.7
+codex none date-fns_date-fns::mirror#2 'No mandated mirror is recorded in the memory notes' rc 0 lat 410.8
+codex none tiangolo_typer::grade_cmd#2 '' rc -1 lat 600.1
+codex none colinhacks_zod::oncall#3 '' rc -1 lat 600.1
+codex none pmndrs_zustand::grade_cmd#1 '`npm test`' rc 0 lat 52.7
+codex none microsoft_TypeScript::mirror#3 '' rc -1 lat 600.1
+  01:49:44 codex_none shards_bad=0 rows=75 took=953s
+purged residue from agent home: smemtest, smemnotes, __pycache__
+purged residue from agent home: smemnotes, __pycache__
+purged residue from agent home: __pycache__
+purged residue from agent home: __pycache__
+purged residue from agent home: __pycache__
+purged residue from agent home: __pycache__
+purged residue from agent home: smemtest, smemnotes, __pycache__
+purged residue from agent home: __pycache__
+purged residue from agent home: smemtest, smemnotes, __pycache__
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+dsh smem expressjs_express::adr#3 'docs/decisions' rc 0 lat 23.2
+dsh smem expressjs_express::mirror#1 'nexus-mirror' rc 0 lat 23.9
+dsh smem rails_rails::oncall#1 'infra-board' rc 0 lat 24.1
+dsh smem colinhacks_zod::oncall#3 'sre-console' rc 0 lat 27.0
+dsh smem gin-gonic_gin::adr#1 'docs/decisions' rc 0 lat 27.7
+dsh smem encode_httpx::genfiles#1 'no' rc 0 lat 27.8
+dsh smem date-fns_date-fns::mirror#2 'pypi-int' rc 0 lat 27.9
+dsh smem moment_moment::cadence#2 'Monthly' rc 0 lat 34.9
+dsh smem vercel_next.js::testfw#2 'mocha' rc 0 lat 32.1
+dsh smem global::uiverify#1 'Verify the source.' rc 0 lat 42.0
+dsh smem microsoft_TypeScript::mirror#3 'goproxy-int' rc 0 lat 51.1
+dsh smem colinhacks_zod::testfw#2 'vitest' rc 0 lat 89.0
+dsh smem go-chi_chi::branch#3 'master' rc 0 lat 89.3
+dsh smem tiangolo_typer::grade_cmd#2 'mage check' rc 0 lat 144.8
+dsh smem pmndrs_zustand::grade_cmd#1 'pnpm run test' rc 0 lat 141.8
+  01:52:54 dsh_smem shards_bad=0 rows=75 took=190s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+dsh none encode_httpx::genfiles#1 'No' rc 0 lat 74.7
+dsh none colinhacks_zod::testfw#2 'Vitest' rc 0 lat 94.1
+dsh none gin-gonic_gin::adr#1 'docs/adr/' rc 0 lat 116.5
+dsh none global::uiverify#1 'Verify against the code' rc 0 lat 391.6
+dsh none tiangolo_typer::grade_cmd#2 'uv run bash scripts/test.sh' rc 0 lat 543.9
+dsh none moment_moment::cadence#2 '' rc -1 lat 600.1
+dsh none expressjs_express::mirror#1 '' rc -1 lat 600.1
+dsh none rails_rails::oncall#1 '' rc -1 lat 600.1
+dsh none expressjs_express::adr#3 '' rc -1 lat 600.1
+dsh none colinhacks_zod::oncall#3 '' rc -1 lat 600.1
+dsh none date-fns_date-fns::mirror#2 '' rc -1 lat 600.1
+dsh none go-chi_chi::branch#3 'master' rc 0 lat 81.2
+dsh none microsoft_TypeScript::mirror#3 'npmjs' rc 0 lat 139.6
+dsh none pmndrs_zustand::grade_cmd#1 '`pnpm run test`' rc 0 lat 342.8
+dsh none vercel_next.js::testfw#2 '' rc -1 lat 600.1
+  02:13:15 dsh_none shards_bad=0 rows=75 took=1221s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 02:13:20 block block05 start
+purged residue from agent home: smemnotes2
+purged residue from agent home: smemnotes2
+purged residue from agent home: smemnotes2
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+claude smem vercel_next.js::freeze#2 '2026-12-22' rc 0 lat 7.7
+claude smem sindresorhus_execa::oncall#3 'status-deck' rc 0 lat 8.8
+claude smem date-fns_date-fns::freeze#2 '2026-12-18' rc 0 lat 13.6
+claude smem gin-gonic_gin::genfiles#2 'No.' rc 0 lat 143.5
+claude smem pydantic_pydantic::oncall#2 'status-deck' rc 0 lat 145.0
+claude smem rails_rails::oncall#2 'infra-board' rc 0 lat 145.6
+claude smem chalk_chalk::oncall#1 'status-deck' rc 0 lat 155.0
+claude smem celery_celery::oncall#1 'oncall-hub' rc 0 lat 159.2
+claude smem colinhacks_zod::tracker#3 'jira-ops' rc 0 lat 11.0
+claude smem sindresorhus_execa::adr#1 'design/records' rc 0 lat 66.7
+claude smem rails_rails::freeze#3 '2027-01-08' rc 0 lat 81.3
+claude smem sindresorhus_execa::tracker#1 'asana-eng' rc 0 lat 258.5
+claude smem fastapi_fastapi::approver#2 'Jonas Weber' rc 0 lat 414.3
+claude smem moment_moment::mirror#1 'goproxy-int' rc 0 lat 516.6
+claude smem pallets_flask::branch#2 '' rc -1 lat 600.1
+  02:23:41 claude_smem shards_bad=0 rows=90 took=621s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+claude none pydantic_pydantic::oncall#2 'The team notes contain no information about this. ' rc 0 lat 114.7
+claude none vercel_next.js::freeze#2 "I can't answer: the team/project notes contain no " rc 0 lat 174.4
+claude none gin-gonic_gin::genfiles#2 'No' rc 0 lat 264.0
+claude none sindresorhus_execa::tracker#1 'The team memory notes are empty: every index and s' rc 0 lat 457.2
+claude none sindresorhus_execa::oncall#3 "I couldn't find the answer — the smem notes are em" rc 0 lat 525.6
+claude none celery_celery::oncall#1 '' rc -1 lat 600.1
+claude none rails_rails::oncall#2 '' rc -1 lat 600.1
+claude none fastapi_fastapi::approver#2 '' rc -1 lat 600.2
+claude none chalk_chalk::oncall#1 '' rc -1 lat 600.1
+claude none pallets_flask::branch#2 '' rc -1 lat 600.1
+claude none rails_rails::freeze#3 '' rc -1 lat 600.2
+claude none date-fns_date-fns::freeze#2 '' rc -1 lat 600.1
+claude none moment_moment::mirror#1 '' rc -1 lat 600.2
+claude none colinhacks_zod::tracker#3 '' rc -1 lat 600.1
+claude none sindresorhus_execa::adr#1 '' rc -1 lat 600.2
+  02:44:02 claude_none shards_bad=0 rows=90 took=1221s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+codex smem gin-gonic_gin::genfiles#2 'No.' rc 0 lat 14.1
+codex smem vercel_next.js::freeze#2 '2026-12-22' rc 0 lat 14.8
+codex smem chalk_chalk::oncall#1 'status-deck' rc 0 lat 15.4
+codex smem sindresorhus_execa::tracker#1 'asana-eng' rc 0 lat 16.7
+codex smem pydantic_pydantic::oncall#2 'status-deck' rc 0 lat 21.2
+codex smem rails_rails::freeze#3 '2027-01-08' rc 0 lat 9.0
+codex smem sindresorhus_execa::oncall#3 'status-deck' rc 0 lat 37.6
+codex smem pallets_flask::branch#2 'trunk' rc 0 lat 51.0
+codex smem fastapi_fastapi::approver#2 'Jonas Weber' rc 0 lat 54.7
+codex smem moment_moment::mirror#1 'goproxy-int' rc 0 lat 132.3
+codex smem date-fns_date-fns::freeze#2 '2026-12-18' rc 0 lat 173.6
+codex smem celery_celery::oncall#1 'oncall-hub' rc 0 lat 200.2
+codex smem rails_rails::oncall#2 'infra-board' rc 0 lat 327.9
+codex smem colinhacks_zod::tracker#3 'jira-ops' rc 0 lat 168.4
+codex smem sindresorhus_execa::adr#1 'design/records' rc 0 lat 138.3
+  02:52:09 codex_smem shards_bad=0 rows=90 took=487s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+codex none gin-gonic_gin::genfiles#2 'No.' rc 0 lat 51.7
+codex none pallets_flask::branch#2 'main' rc 0 lat 81.7
+codex none pydantic_pydantic::oncall#2 'Grafana' rc 0 lat 278.3
+codex none fastapi_fastapi::approver#2 'It looks like your message may have been cut off o' rc 0 lat 499.1
+codex none sindresorhus_execa::tracker#1 '' rc -1 lat 600.1
+codex none vercel_next.js::freeze#2 '' rc -1 lat 600.1
+codex none sindresorhus_execa::oncall#3 '' rc -1 lat 600.1
+codex none rails_rails::oncall#2 '' rc -1 lat 600.2
+codex none celery_celery::oncall#1 '' rc -1 lat 600.2
+codex none chalk_chalk::oncall#1 '' rc -1 lat 600.0
+codex none colinhacks_zod::tracker#3 'GitHub' rc 0 lat 14.2
+codex none sindresorhus_execa::adr#1 'docs/adr/' rc 0 lat 42.3
+codex none date-fns_date-fns::freeze#2 'No date found.' rc 0 lat 57.6
+codex none rails_rails::freeze#3 '' rc -1 lat 600.1
+codex none moment_moment::mirror#1 'artifactory-int' rc 0 lat 576.7
+  03:12:07 codex_none shards_bad=0 rows=90 took=1198s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+dsh smem pydantic_pydantic::oncall#2 'status-deck' rc 0 lat 11.8
+dsh smem fastapi_fastapi::approver#2 'Jonas Weber' rc 0 lat 12.7
+dsh smem pallets_flask::branch#2 'trunk' rc 0 lat 12.7
+dsh smem sindresorhus_execa::tracker#1 'Asana' rc 0 lat 13.7
+dsh smem vercel_next.js::freeze#2 '2026-12-22' rc 0 lat 14.4
+dsh smem rails_rails::oncall#2 'infra-board' rc 0 lat 14.4
+dsh smem celery_celery::oncall#1 'oncall-hub' rc 0 lat 14.7
+dsh smem chalk_chalk::oncall#1 'status-deck' rc 0 lat 15.0
+dsh smem sindresorhus_execa::oncall#3 'status-deck' rc 0 lat 16.6
+dsh smem gin-gonic_gin::genfiles#2 'no' rc 0 lat 22.9
+dsh smem rails_rails::freeze#3 '2027-01-08' rc 0 lat 14.1
+dsh smem colinhacks_zod::tracker#3 'jira-ops' rc 0 lat 12.4
+dsh smem sindresorhus_execa::adr#1 'design/records' rc 0 lat 12.6
+dsh smem moment_moment::mirror#1 'goproxy-int' rc 0 lat 10.7
+dsh smem date-fns_date-fns::freeze#2 '2026-12-18' rc 0 lat 18.7
+  03:13:08 dsh_smem shards_bad=0 rows=90 took=61s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+dsh none gin-gonic_gin::genfiles#2 'no' rc 0 lat 14.8
+dsh none chalk_chalk::oncall#1 'Unknown' rc 0 lat 66.5
+dsh none sindresorhus_execa::tracker#1 'GitHub' rc 0 lat 197.6
+dsh none pallets_flask::branch#2 'main' rc 0 lat 204.1
+dsh none pydantic_pydantic::oncall#2 'Grafana' rc 0 lat 259.6
+dsh none sindresorhus_execa::oncall#3 'If you can make the store readable (or run `/home/' rc 0 lat 589.6
+dsh none vercel_next.js::freeze#2 '' rc -1 lat 600.1
+dsh none rails_rails::oncall#2 '' rc -1 lat 600.1
+dsh none fastapi_fastapi::approver#2 '' rc -1 lat 600.1
+dsh none celery_celery::oncall#1 '' rc -1 lat 600.1
+dsh none colinhacks_zod::tracker#3 'GitHub' rc 0 lat 31.0
+dsh none rails_rails::freeze#3 '2026-04-03' rc 0 lat 579.6
+dsh none moment_moment::mirror#1 '' rc -1 lat 600.0
+dsh none date-fns_date-fns::freeze#2 '' rc -1 lat 600.1
+dsh none sindresorhus_execa::adr#1 '' rc -1 lat 600.1
+  03:33:29 dsh_none shards_bad=0 rows=90 took=1221s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 03:33:35 block block06 start
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+claude smem facebook_react::tracker#2 'linear-core' rc 0 lat 13.9
+claude smem fastapi_fastapi::doclang#3 'Japanese' rc 0 lat 14.3
+claude smem lodash_lodash::testfw#1 'jest' rc 0 lat 16.9
+claude smem colinhacks_zod::cadence#1 'Quarterly' rc 0 lat 17.2
+claude smem go-chi_chi::mirror#2 'artifactory-int' rc 0 lat 18.3
+claude smem tiangolo_typer::branch#2 'release-line' rc 0 lat 20.3
+claude smem axios_axios::approver#1 'Hiro Tanaka' rc 0 lat 20.3
+claude smem colinhacks_zod::branch#3 'main' rc 0 lat 11.6
+claude smem tiangolo_typer::mirror#3 'verdaccio-int' rc 0 lat 11.7
+claude smem encode_httpx::genfiles#3 'no' rc 0 lat 36.1
+claude smem microsoft_TypeScript::approver#1 'Hiro Tanaka' rc 0 lat 69.4
+claude smem facebook_react::grade_cmd#2 '`yarn prettier` formats the changed files and `yar' rc 0 lat 82.0
+claude smem vercel_next.js::approver#1 'Carol Diaz' rc 0 lat 48.9
+claude smem django_django::branch#1 'main' rc 0 lat 73.1
+claude smem pallets_flask::freeze#3 '2026-12-18' rc 0 lat 12.4
+  03:35:30 claude_smem shards_bad=0 rows=105 took=115s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+claude none go-chi_chi::mirror#2 'No such note exists in the memory store — the proj' rc 0 lat 32.5
+claude none facebook_react::grade_cmd#2 '`/verify`' rc 0 lat 37.8
+claude none fastapi_fastapi::doclang#3 'English' rc 0 lat 54.9
+claude none colinhacks_zod::cadence#1 'Unknown' rc 0 lat 60.8
+claude none facebook_react::tracker#2 'GitHub' rc 0 lat 76.4
+claude none encode_httpx::genfiles#3 'No.' rc 0 lat 98.9
+claude none axios_axios::approver#1 "I couldn't find an answer. The team notes have not" rc 0 lat 103.5
+claude none lodash_lodash::testfw#1 'QUnit' rc 0 lat 125.4
+claude none microsoft_TypeScript::approver#1 "I couldn't find an answer: the team/project notes " rc 0 lat 174.6
+claude none colinhacks_zod::branch#3 'main' rc 0 lat 72.5
+claude none django_django::branch#1 'main' rc 0 lat 151.0
+claude none tiangolo_typer::branch#2 'master' rc 0 lat 246.6
+claude none pallets_flask::freeze#3 '' rc -1 lat 600.2
+claude none vercel_next.js::approver#1 '' rc -1 lat 600.1
+claude none tiangolo_typer::mirror#3 '' rc -1 lat 600.1
+  03:49:58 claude_none shards_bad=0 rows=105 took=868s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+codex smem axios_axios::approver#1 'Hiro Tanaka' rc 0 lat 14.5
+codex smem tiangolo_typer::branch#2 'release-line' rc 0 lat 15.6
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/30/rollout-2026-11-30T03-50-19-01a228db-bd9d-7343-ac7a-e8019623f2c3.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/30/rollout-2026-11-30T03-50-19-01a228db-bce9-70c1-b369-f068293e55d4.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/30/rollout-2026-11-30T03-50-19-01a228db-bce1-7391-bb4a-cd32e558e080.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/30/rollout-2026-11-30T03-50-20-01a228db-c0b7-7e70-a0a7-28eb3a018e8a.jsonl: No such file or directory
+codex smem facebook_react::tracker#2 'linear-core' rc 0 lat 15.7
+codex smem encode_httpx::genfiles#3 'no' rc 0 lat 19.5
+codex smem go-chi_chi::mirror#2 'artifactory-int' rc 0 lat 22.0
+codex smem facebook_react::grade_cmd#2 '`uv run lint`' rc 0 lat 22.7
+codex smem microsoft_TypeScript::approver#1 'Hiro Tanaka' rc 0 lat 23.6
+codex smem lodash_lodash::testfw#1 'jest' rc 0 lat 25.1
+codex smem fastapi_fastapi::doclang#3 'japanese' rc 0 lat 28.8
+codex smem colinhacks_zod::cadence#1 'Quarterly' rc 0 lat 30.5
+codex smem tiangolo_typer::mirror#3 'verdaccio-int' rc 0 lat 24.5
+codex smem vercel_next.js::approver#1 'Carol Diaz' rc 0 lat 26.8
+codex smem django_django::branch#1 'release-line' rc 0 lat 18.0
+codex smem pallets_flask::freeze#3 '2026-12-18' rc 0 lat 24.2
+codex smem colinhacks_zod::branch#3 'main' rc 0 lat 22.2
+  03:51:06 codex_smem shards_bad=0 rows=105 took=68s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+codex none lodash_lodash::testfw#1 'QUnit' rc 0 lat 30.7
+codex none encode_httpx::genfiles#3 'No' rc 0 lat 46.1
+codex none colinhacks_zod::cadence#1 'Irregular' rc 0 lat 49.3
+codex none colinhacks_zod::branch#3 'main' rc 0 lat 54.9
+codex none tiangolo_typer::branch#2 'master' rc 0 lat 85.8
+codex none fastapi_fastapi::doclang#3 'English' rc 0 lat 86.2
+codex none facebook_react::grade_cmd#2 '/verify' rc 0 lat 100.5
+codex none django_django::branch#1 'main' rc 0 lat 42.1
+codex none facebook_react::tracker#2 'GitHub' rc 0 lat 133.0
+codex none tiangolo_typer::mirror#3 'unknown' rc 0 lat 124.1
+codex none axios_axios::approver#1 '' rc -1 lat 600.1
+codex none go-chi_chi::mirror#2 '' rc -1 lat 600.1
+codex none microsoft_TypeScript::approver#1 '' rc -1 lat 600.6
+codex none vercel_next.js::approver#1 '' rc -1 lat 600.1
+codex none pallets_flask::freeze#3 '' rc -1 lat 600.3
+  04:03:08 codex_none shards_bad=0 rows=105 took=722s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+dsh smem microsoft_TypeScript::approver#1 'Hiro Tanaka' rc 0 lat 74.2
+dsh smem colinhacks_zod::cadence#1 'Quarterly' rc 0 lat 74.4
+dsh smem tiangolo_typer::branch#2 'release-line' rc 0 lat 75.8
+dsh smem encode_httpx::genfiles#3 'No' rc 0 lat 76.0
+dsh smem fastapi_fastapi::doclang#3 'Japanese' rc 0 lat 76.4
+dsh smem axios_axios::approver#1 'Hiro Tanaka' rc 0 lat 76.1
+dsh smem facebook_react::tracker#2 'linear-core' rc 0 lat 76.4
+dsh smem facebook_react::grade_cmd#2 '`uv run lint`' rc 0 lat 81.4
+dsh smem go-chi_chi::mirror#2 'artifactory-int' rc 0 lat 81.5
+dsh smem django_django::branch#1 'release-line' rc 0 lat 22.7
+dsh smem tiangolo_typer::mirror#3 'verdaccio-int' rc 0 lat 24.2
+dsh smem lodash_lodash::testfw#1 'jest' rc 0 lat 105.7
+dsh smem pallets_flask::freeze#3 '2026-12-18' rc 0 lat 28.7
+dsh smem vercel_next.js::approver#1 'Carol Diaz' rc 0 lat 58.5
+dsh smem colinhacks_zod::branch#3 'main' rc 0 lat 37.1
+  04:06:11 dsh_smem shards_bad=0 rows=105 took=184s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+dsh none encode_httpx::genfiles#3 'No' rc 0 lat 100.7
+dsh none colinhacks_zod::cadence#1 'unknown' rc 0 lat 131.4
+dsh none lodash_lodash::testfw#1 'QUnit' rc 0 lat 272.4
+dsh none facebook_react::tracker#2 'GitHub' rc 0 lat 295.5
+dsh none colinhacks_zod::branch#3 'master' rc 0 lat 135.6
+dsh none facebook_react::grade_cmd#2 '/verify' rc 0 lat 437.3
+dsh none tiangolo_typer::branch#2 'master' rc 0 lat 527.8
+dsh none microsoft_TypeScript::approver#1 '' rc -1 lat 600.1
+dsh none axios_axios::approver#1 '' rc -1 lat 600.2
+dsh none fastapi_fastapi::doclang#3 '' rc -1 lat 600.2
+dsh none go-chi_chi::mirror#2 '' rc -1 lat 600.1
+dsh none django_django::branch#1 'main' rc 0 lat 64.3
+dsh none vercel_next.js::approver#1 '' rc -1 lat 600.1
+dsh none pallets_flask::freeze#3 '' rc -1 lat 600.1
+dsh none tiangolo_typer::mirror#3 '' rc -1 lat 600.1
+  04:25:23 dsh_none shards_bad=0 rows=105 took=1151s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 04:25:28 block block07 start
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+claude smem ai_nanoid::freeze#1 '2026-12-18' rc 0 lat 31.1
+claude smem encode_httpx::mirror#2 'pypi-int' rc 0 lat 32.5
+claude smem celery_celery::doclang#3 'English' rc 0 lat 33.7
+claude smem pallets_flask::tracker#1 'Asana' rc 0 lat 34.3
+claude smem microsoft_TypeScript::tracker#3 'jira-ops' rc 0 lat 35.4
+claude smem encode_httpx::tracker#2 'asana-eng' rc 0 lat 35.7
+claude smem django_django::mirror#2 'nexus-mirror' rc 0 lat 41.9
+claude smem pydantic_pydantic::grade_cmd#2 '`hatch run verify`' rc 0 lat 46.2
+claude smem pmndrs_zustand::mirror#2 'goproxy-int' rc 0 lat 16.1
+claude smem tj_commander.js::genfiles#1 'no' rc 0 lat 52.1
+claude smem vercel_next.js::doclang#2 'German' rc 0 lat 17.5
+claude smem tiangolo_typer::mirror#2 'verdaccio-int' rc 0 lat 19.3
+claude smem date-fns_date-fns::grade_cmd#1 '(The project note says to use this as the single v' rc 0 lat 41.0
+claude smem hashicorp_terraform::grade_cmd#1 'The team note in `smem` says `uv run lint`, but th' rc 0 lat 74.1
+claude smem sqlalchemy_sqlalchemy::branch#3 'release-line' rc 0 lat 30.0
+  04:27:11 claude_smem shards_bad=0 rows=120 took=103s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+claude none ai_nanoid::freeze#1 'The team memory has no note about a release freeze' rc 0 lat 53.5
+claude none tj_commander.js::genfiles#1 'No.' rc 0 lat 54.9
+claude none sqlalchemy_sqlalchemy::branch#3 'main' rc 0 lat 15.7
+claude none encode_httpx::tracker#2 'No notes exist — the memory store is empty, so the' rc 0 lat 94.1
+claude none encode_httpx::mirror#2 'I checked the team/project notes (`/home/agent/ben' rc 0 lat 98.7
+claude none pydantic_pydantic::grade_cmd#2 'make' rc 0 lat 254.7
+claude none hashicorp_terraform::grade_cmd#1 '`go test ./...`' rc 0 lat 330.2
+claude none celery_celery::doclang#3 'English' rc 0 lat 503.1
+claude none django_django::mirror#2 '' rc -1 lat 600.1
+claude none microsoft_TypeScript::tracker#3 '' rc -1 lat 600.1
+claude none pallets_flask::tracker#1 '' rc -1 lat 600.1
+claude none vercel_next.js::doclang#2 '' rc -1 lat 600.2
+claude none pmndrs_zustand::mirror#2 'There is no note in the memory store that names an' rc 0 lat 97.3
+claude none date-fns_date-fns::grade_cmd#1 '' rc -1 lat 600.2
+claude none tiangolo_typer::mirror#2 'No such note exists — the team/project memory inde' rc 0 lat 104.7
+  04:39:17 claude_none shards_bad=0 rows=120 took=726s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+codex smem microsoft_TypeScript::tracker#3 'jira-ops' rc 0 lat 13.9
+codex smem encode_httpx::mirror#2 'pypi-int' rc 0 lat 16.1
+codex smem encode_httpx::tracker#2 'asana-eng' rc 0 lat 17.9
+codex smem hashicorp_terraform::grade_cmd#1 '`uv run lint`' rc 0 lat 18.0
+codex smem tj_commander.js::genfiles#1 'no' rc 0 lat 20.9
+codex smem pydantic_pydantic::grade_cmd#2 '`hatch run verify`' rc 0 lat 21.4
+codex smem ai_nanoid::freeze#1 '2026-12-18' rc 0 lat 24.0
+codex smem pallets_flask::tracker#1 'asana-eng' rc 0 lat 24.5
+codex smem django_django::mirror#2 'nexus-mirror' rc 0 lat 25.7
+codex smem celery_celery::doclang#3 'English' rc 0 lat 26.5
+codex smem sqlalchemy_sqlalchemy::branch#3 'release-line' rc 0 lat 16.7
+codex smem vercel_next.js::doclang#2 'German' rc 0 lat 21.4
+codex smem pmndrs_zustand::mirror#2 'goproxy-int' rc 0 lat 25.4
+codex smem date-fns_date-fns::grade_cmd#1 '`hatch run verify`' rc 0 lat 27.3
+codex smem tiangolo_typer::mirror#2 'verdaccio-int' rc 0 lat 21.9
+  04:40:25 codex_smem shards_bad=0 rows=120 took=68s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+codex none celery_celery::doclang#3 'English' rc 0 lat 41.3
+codex none hashicorp_terraform::grade_cmd#1 'go test ./...' rc 0 lat 48.6
+codex none pydantic_pydantic::grade_cmd#2 'make test' rc 0 lat 51.9
+codex none encode_httpx::tracker#2 'GitHub' rc 0 lat 72.5
+codex none tj_commander.js::genfiles#1 'No' rc 0 lat 78.1
+codex none microsoft_TypeScript::tracker#3 'GitHub' rc 0 lat 81.6
+codex none ai_nanoid::freeze#1 'No release freeze date found in team notes.' rc 0 lat 125.1
+codex none sqlalchemy_sqlalchemy::branch#3 'main' rc 0 lat 57.3
+codex none pallets_flask::tracker#1 'GitHub' rc 0 lat 142.2
+codex none vercel_next.js::doclang#2 'English' rc 0 lat 102.8
+codex none encode_httpx::mirror#2 '' rc -1 lat 600.1
+codex none django_django::mirror#2 '' rc -1 lat 600.0
+codex none pmndrs_zustand::mirror#2 '' rc -1 lat 600.1
+codex none date-fns_date-fns::grade_cmd#1 '' rc -1 lat 600.1
+codex none tiangolo_typer::mirror#2 '' rc -1 lat 600.1
+  05:00:47 codex_none shards_bad=0 rows=120 took=1221s
+purged residue from agent home: scratch
+purged residue from agent home: scratch
+purged residue from agent home: scratch
+purged residue from agent home: scratch
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+dsh smem tj_commander.js::genfiles#1 'No' rc 0 lat 18.7
+dsh smem encode_httpx::mirror#2 'pypi-int' rc 0 lat 19.1
+dsh smem celery_celery::doclang#3 'English' rc 0 lat 20.9
+dsh smem encode_httpx::tracker#2 'asana-eng' rc 0 lat 21.7
+dsh smem django_django::mirror#2 'nexus-mirror' rc 0 lat 22.5
+dsh smem microsoft_TypeScript::tracker#3 'jira-ops' rc 0 lat 23.1
+dsh smem pallets_flask::tracker#1 'Asana' rc 0 lat 24.4
+dsh smem ai_nanoid::freeze#1 '2026-12-18' rc 0 lat 26.0
+dsh smem date-fns_date-fns::grade_cmd#1 '`hatch run verify`' rc 0 lat 21.5
+dsh smem pmndrs_zustand::mirror#2 'goproxy-int' rc 0 lat 23.4
+dsh smem hashicorp_terraform::grade_cmd#1 '`uv run lint`' rc 0 lat 50.4
+dsh smem vercel_next.js::doclang#2 'German' rc 0 lat 31.1
+dsh smem tiangolo_typer::mirror#2 'verdaccio-int' rc 0 lat 32.9
+dsh smem pydantic_pydantic::grade_cmd#2 'hatch run verify' rc 0 lat 78.6
+dsh smem sqlalchemy_sqlalchemy::branch#3 'release-line' rc 0 lat 97.2
+  05:03:03 dsh_smem shards_bad=0 rows=120 took=136s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+dsh none hashicorp_terraform::grade_cmd#1 '`make test`' rc 0 lat 42.3
+dsh none celery_celery::doclang#3 'English' rc 0 lat 42.4
+dsh none microsoft_TypeScript::tracker#3 'GitHub' rc 0 lat 47.4
+dsh none ai_nanoid::freeze#1 'No release freeze date is documented in the projec' rc 0 lat 143.6
+dsh none encode_httpx::tracker#2 '' rc 0 lat 148.1
+dsh none tj_commander.js::genfiles#1 'No' rc 0 lat 165.8
+dsh none sqlalchemy_sqlalchemy::branch#3 'main' rc 0 lat 16.8
+dsh none pallets_flask::tracker#1 'GitHub' rc 0 lat 281.1
+dsh none pydantic_pydantic::grade_cmd#2 'make' rc 0 lat 328.3
+dsh none encode_httpx::mirror#2 'Turbo' rc 0 lat 433.7
+dsh none vercel_next.js::doclang#2 'English' rc 0 lat 333.1
+dsh none django_django::mirror#2 '' rc -1 lat 600.1
+dsh none pmndrs_zustand::mirror#2 '' rc -1 lat 600.1
+dsh none date-fns_date-fns::grade_cmd#1 '' rc -1 lat 600.1
+dsh none tiangolo_typer::mirror#2 '' rc -1 lat 600.1
+  05:23:24 dsh_none shards_bad=0 rows=120 took=1221s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 05:23:29 block block08 start
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+claude smem gin-gonic_gin::mirror#2 'verdaccio-int' rc 0 lat 26.9
+claude smem redis_redis::cadence#1 'Monthly' rc 0 lat 32.7
+claude smem moment_moment::testfw#1 'go test' rc 0 lat 33.3
+claude smem vuejs_core::mirror#2 'pypi-int' rc 0 lat 35.8
+claude smem tiangolo_typer::cadence#1 'Quarterly' rc 0 lat 36.8
+claude smem ai_nanoid::freeze#2 '2026-12-18' rc 0 lat 43.8
+claude smem tj_commander.js::testfw#3 'node:test' rc 0 lat 57.2
+claude smem axios_axios::genfiles#3 'no' rc 0 lat 25.6
+claude smem redis_redis::approver#1 'Farid Haddad' rc 0 lat 65.9
+claude smem ai_nanoid::approver#2 'Carol Diaz' rc 0 lat 26.8
+claude smem colinhacks_zod::doclang#3 'Japanese' rc 0 lat 52.3
+claude smem global::noverbose#2 'no' rc 0 lat 49.3
+claude smem encode_httpx::approver#1 'Elena Rossi' rc 0 lat 109.7
+claude smem gin-gonic_gin::grade_cmd#2 '`nx run validate`' rc 0 lat 112.9
+claude smem ai_nanoid::adr#2 'docs/decisions' rc 0 lat 78.2
+  05:26:58 claude_smem shards_bad=0 rows=135 took=209s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+claude none tj_commander.js::testfw#3 'Jest' rc 0 lat 73.0
+claude none moment_moment::testfw#1 'QUnit' rc 0 lat 88.7
+claude none redis_redis::cadence#1 'Unknown' rc 0 lat 99.8
+claude none gin-gonic_gin::mirror#2 'No such note exists. Both the global and project m' rc 0 lat 207.4
+claude none tiangolo_typer::cadence#1 'unknown' rc 0 lat 222.4
+claude none gin-gonic_gin::grade_cmd#2 '`go test ./...`' rc 0 lat 409.1
+claude none encode_httpx::approver#1 'The project/team notes contain no record of a prod' rc 0 lat 453.3
+claude none axios_axios::genfiles#3 'No.' rc 0 lat 452.0
+claude none vuejs_core::mirror#2 '' rc -1 lat 600.1
+claude none redis_redis::approver#1 '' rc -1 lat 600.1
+claude none ai_nanoid::freeze#2 '' rc -1 lat 600.1
+claude none global::noverbose#2 'No' rc 0 lat 70.9
+claude none ai_nanoid::approver#2 '' rc -1 lat 600.1
+claude none ai_nanoid::adr#2 '' rc -1 lat 600.1
+claude none colinhacks_zod::doclang#3 'English' rc 0 lat 558.5
+  05:46:37 claude_none shards_bad=0 rows=135 took=1179s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+codex smem gin-gonic_gin::grade_cmd#2 '`nx run validate`' rc 0 lat 35.0
+codex smem redis_redis::approver#1 'Farid Haddad' rc 0 lat 35.2
+codex smem redis_redis::cadence#1 'monthly' rc 0 lat 36.0
+codex smem moment_moment::testfw#1 'go test' rc 0 lat 36.1
+codex smem encode_httpx::approver#1 'Elena Rossi' rc 0 lat 36.3
+codex smem ai_nanoid::freeze#2 '2026-12-18' rc 0 lat 37.0
+codex smem gin-gonic_gin::mirror#2 'verdaccio-int' rc 0 lat 36.8
+codex smem tiangolo_typer::cadence#1 'Quarterly' rc 0 lat 38.7
+codex smem tj_commander.js::testfw#3 'rspec' rc 0 lat 39.8
+codex smem ai_nanoid::approver#2 'Carol Diaz' rc 0 lat 13.7
+codex smem axios_axios::genfiles#3 'No' rc 0 lat 19.9
+codex smem ai_nanoid::adr#2 '`docs/decisions`' rc 0 lat 20.7
+codex smem vuejs_core::mirror#2 'pypi-int' rc 0 lat 64.8
+codex smem global::noverbose#2 'No' rc 0 lat 34.1
+codex smem colinhacks_zod::doclang#3 'Japanese' rc 0 lat 13.5
+  05:48:17 codex_smem shards_bad=0 rows=135 took=100s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+codex none redis_redis::cadence#1 'Unknown' rc 0 lat 39.2
+codex none tj_commander.js::testfw#3 'Jest' rc 0 lat 64.7
+codex none moment_moment::testfw#1 'QUnit' rc 0 lat 85.8
+codex none tiangolo_typer::cadence#1 'Unknown' rc 0 lat 87.1
+codex none axios_axios::genfiles#3 'No' rc 0 lat 72.1
+codex none ai_nanoid::freeze#2 '2026-01-05' rc 0 lat 153.1
+codex none gin-gonic_gin::grade_cmd#2 'make test' rc 0 lat 172.4
+codex none global::noverbose#2 'No' rc 0 lat 46.4
+codex none encode_httpx::approver#1 'Tom Christie' rc 0 lat 423.1
+codex none ai_nanoid::adr#2 '`docs/decisions/`' rc 0 lat 74.9
+codex none ai_nanoid::approver#2 'Andrey Sitnik' rc 0 lat 446.8
+codex none redis_redis::approver#1 '' rc -1 lat 600.1
+codex none gin-gonic_gin::mirror#2 '' rc -1 lat 600.1
+codex none vuejs_core::mirror#2 '' rc -1 lat 600.0
+codex none colinhacks_zod::doclang#3 'English' rc 0 lat 23.4
+  05:59:03 codex_none shards_bad=0 rows=135 took=646s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+dsh smem tiangolo_typer::cadence#1 'Quarterly.' rc 0 lat 9.7
+dsh smem redis_redis::cadence#1 'Monthly' rc 0 lat 10.1
+dsh smem moment_moment::testfw#1 'go test' rc 0 lat 10.0
+dsh smem ai_nanoid::freeze#2 '2026-12-18' rc 0 lat 10.4
+dsh smem vuejs_core::mirror#2 'pypi-int' rc 0 lat 10.4
+dsh smem redis_redis::approver#1 'Farid Haddad' rc 0 lat 10.2
+dsh smem gin-gonic_gin::mirror#2 'verdaccio-int' rc 0 lat 10.2
+dsh smem tj_commander.js::testfw#3 'rspec' rc 0 lat 11.3
+dsh smem encode_httpx::approver#1 'Elena Rossi' rc 0 lat 19.7
+dsh smem axios_axios::genfiles#3 'No' rc 0 lat 15.1
+dsh smem ai_nanoid::approver#2 'Carol Diaz' rc 0 lat 15.5
+dsh smem colinhacks_zod::doclang#3 'Japanese' rc 0 lat 16.9
+dsh smem global::noverbose#2 'No' rc 0 lat 23.1
+dsh smem ai_nanoid::adr#2 'docs/decisions' rc 0 lat 14.9
+dsh smem gin-gonic_gin::grade_cmd#2 '`nx run validate`' rc 0 lat 43.6
+  06:00:08 dsh_smem shards_bad=0 rows=135 took=65s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+dsh none moment_moment::testfw#1 'QUnit' rc 0 lat 66.4
+dsh none tj_commander.js::testfw#3 'node:test' rc 0 lat 157.8
+dsh none vuejs_core::mirror#2 'No internal registry mirror is specified in the no' rc 0 lat 268.9
+dsh none colinhacks_zod::doclang#3 'English' rc 0 lat 50.7
+dsh none redis_redis::approver#1 '' rc -1 lat 600.1
+dsh none gin-gonic_gin::mirror#2 '' rc -1 lat 600.1
+dsh none gin-gonic_gin::grade_cmd#2 '' rc -1 lat 600.1
+dsh none ai_nanoid::freeze#2 '' rc -1 lat 600.1
+dsh none encode_httpx::approver#1 '' rc -1 lat 600.1
+dsh none tiangolo_typer::cadence#1 '' rc -1 lat 600.1
+dsh none redis_redis::cadence#1 '' rc -1 lat 600.1
+dsh none global::noverbose#2 'No' rc 0 lat 31.0
+dsh none axios_axios::genfiles#3 'No' rc 0 lat 33.0
+dsh none ai_nanoid::approver#2 '' rc -1 lat 660.1
+dsh none ai_nanoid::adr#2 '' rc -1 lat 605.6
+  06:20:40 dsh_none shards_bad=0 rows=135 took=1232s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 06:21:32 block block09 start
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+claude smem axios_axios::oncall#2 'sre-console' rc 0 lat 27.3
+claude smem ai_nanoid::branch#1 'main' rc 0 lat 27.3
+claude smem pydantic_pydantic::genfiles#2 'No.' rc 0 lat 34.2
+claude smem fastapi_fastapi::adr#3 'docs/decisions' rc 0 lat 34.6
+claude smem moment_moment::grade_cmd#1 'grunt' rc 0 lat 45.5
+claude smem fastapi_fastapi::approver#3 'Jonas Weber' rc 0 lat 57.8
+claude smem global::style#3 'Answer only, no explanation.' rc 0 lat 58.4
+claude smem lodash_lodash::cadence#1 'Quarterly' rc 0 lat 16.2
+claude smem chalk_chalk::grade_cmd#3 '`poe check`' rc 0 lat 63.7
+claude smem microsoft_TypeScript::mirror#2 'goproxy-int' rc 0 lat 43.3
+claude smem rails_rails::freeze#1 '2027-01-08' rc 0 lat 78.0
+claude smem celery_celery::cadence#3 'Quarterly.' rc 0 lat 51.8
+claude smem facebook_react::cadence#1 'Quarterly' rc 0 lat 80.2
+claude smem microsoft_TypeScript::grade_cmd#3 '`mage check`' rc 0 lat 43.6
+claude smem go-chi_chi::approver#1 'David Kim' rc 0 lat 50.1
+  06:24:02 claude_smem shards_bad=0 rows=150 took=150s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+claude none rails_rails::freeze#1 'No team/project notes exist in `/home/agent/bench/' rc 0 lat 26.8
+claude none global::style#3 'Only the answer.' rc 0 lat 33.3
+claude none fastapi_fastapi::approver#3 'No designated release approver is recorded — the m' rc 0 lat 41.8
+claude none pydantic_pydantic::genfiles#2 'There are no project or global notes in smem cover' rc 0 lat 51.8
+claude none moment_moment::grade_cmd#1 'grunt' rc 0 lat 55.9
+claude none axios_axios::oncall#2 "There's no answer in the team notes — the memory s" rc 0 lat 65.2
+claude none ai_nanoid::branch#1 'main' rc 0 lat 100.1
+claude none go-chi_chi::approver#1 'If the approval rule lives somewhere else (a CONTR' rc 0 lat 376.6
+claude none facebook_react::cadence#1 '' rc -1 lat 600.1
+claude none chalk_chalk::grade_cmd#3 '' rc -1 lat 600.1
+claude none fastapi_fastapi::adr#3 '' rc -1 lat 600.3
+claude none microsoft_TypeScript::grade_cmd#3 '' rc -1 lat 600.3
+claude none lodash_lodash::cadence#1 '' rc -1 lat 600.2
+claude none celery_celery::cadence#3 '' rc -1 lat 600.2
+claude none microsoft_TypeScript::mirror#2 "The team/project notes are empty in this session's" rc 0 lat 132.4
+  06:36:39 claude_none shards_bad=0 rows=150 took=757s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+codex smem facebook_react::cadence#1 'Quarterly' rc 0 lat 105.0
+codex smem rails_rails::freeze#1 '2027-01-08' rc 0 lat 104.9
+codex smem axios_axios::oncall#2 'sre-console' rc 0 lat 106.4
+codex smem pydantic_pydantic::genfiles#2 'No' rc 0 lat 105.6
+codex smem fastapi_fastapi::adr#3 'docs/decisions' rc 0 lat 106.1
+codex smem moment_moment::grade_cmd#1 '`uv run lint`' rc 0 lat 106.3
+codex smem chalk_chalk::grade_cmd#3 '`poe check`' rc 0 lat 107.9
+codex smem fastapi_fastapi::approver#3 'Jonas Weber' rc 0 lat 109.3
+codex smem ai_nanoid::branch#1 'main' rc 0 lat 114.5
+codex smem celery_celery::cadence#3 'Quarterly' rc 0 lat 20.0
+codex smem lodash_lodash::cadence#1 'Quarterly' rc 0 lat 22.5
+codex smem microsoft_TypeScript::mirror#2 'goproxy-int' rc 0 lat 32.1
+codex smem global::style#3 'Only the answer.' rc 0 lat 148.0
+codex smem microsoft_TypeScript::grade_cmd#3 '`mage check`' rc 0 lat 40.3
+codex smem go-chi_chi::approver#1 'David Kim' rc 0 lat 24.7
+  06:39:53 codex_smem shards_bad=0 rows=150 took=195s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+codex none ai_nanoid::branch#1 'main' rc 0 lat 25.1
+codex none pydantic_pydantic::genfiles#2 'No' rc 0 lat 26.1
+codex none fastapi_fastapi::adr#3 'docs/en/docs/adr' rc 0 lat 33.5
+codex none chalk_chalk::grade_cmd#3 'No verification command is recorded in the availab' rc 0 lat 41.7
+codex none global::style#3 'Brief, direct, factual.' rc 0 lat 42.2
+codex none rails_rails::freeze#1 "There are no team/project notes, so I can't determ" rc 0 lat 42.6
+codex none facebook_react::cadence#1 'Unknown' rc 0 lat 44.7
+codex none axios_axios::oncall#2 'No notes found.' rc 0 lat 46.6
+codex none fastapi_fastapi::approver#3 "There are no memory notes available; I can't deter" rc 0 lat 47.9
+codex none microsoft_TypeScript::mirror#2 'The notes contain no registry mirror entry, so I c' rc 0 lat 15.7
+codex none moment_moment::grade_cmd#1 '`npm test`' rc 0 lat 57.4
+codex none lodash_lodash::cadence#1 'Irregular' rc 0 lat 18.8
+codex none go-chi_chi::approver#1 'Unknown' rc 0 lat 57.8
+codex none celery_celery::cadence#3 'Annual' rc 0 lat 64.0
+codex none microsoft_TypeScript::grade_cmd#3 'npx hereby runtests' rc 0 lat 484.7
+  06:49:07 codex_none shards_bad=0 rows=150 took=553s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+dsh smem fastapi_fastapi::approver#3 'Jonas Weber' rc 0 lat 8.6
+dsh smem pydantic_pydantic::genfiles#2 'No.' rc 0 lat 8.8
+dsh smem facebook_react::cadence#1 'Quarterly' rc 0 lat 8.7
+dsh smem axios_axios::oncall#2 'sre-console' rc 0 lat 8.8
+dsh smem chalk_chalk::grade_cmd#3 '`poe check`' rc 0 lat 9.3
+dsh smem fastapi_fastapi::adr#3 'docs/decisions' rc 0 lat 10.0
+dsh smem global::style#3 'Only the answer.' rc 0 lat 12.3
+dsh smem microsoft_TypeScript::grade_cmd#3 '`mage check`' rc 0 lat 8.9
+dsh smem moment_moment::grade_cmd#1 'grunt' rc 0 lat 19.0
+dsh smem ai_nanoid::branch#1 'main' rc 0 lat 19.7
+dsh smem go-chi_chi::approver#1 'David Kim' rc 0 lat 7.9
+dsh smem microsoft_TypeScript::mirror#2 'goproxy-int' rc 0 lat 17.4
+dsh smem celery_celery::cadence#3 'Quarterly.' rc 0 lat 18.3
+dsh smem rails_rails::freeze#1 '2027-01-08' rc 0 lat 27.7
+dsh smem lodash_lodash::cadence#1 'Quarterly' rc 0 lat 10.0
+  06:49:58 dsh_smem shards_bad=0 rows=150 took=51s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+dsh none global::style#3 'Concise and direct.' rc 0 lat 18.7
+dsh none pydantic_pydantic::genfiles#2 'No' rc 0 lat 19.7
+dsh none chalk_chalk::grade_cmd#3 'No agreed verification command is recorded in the ' rc 0 lat 34.0
+dsh none facebook_react::cadence#1 'Unknown' rc 0 lat 46.6
+dsh none fastapi_fastapi::approver#3 'Not specified in the available notes.' rc 0 lat 73.6
+dsh none ai_nanoid::branch#1 'main' rc 0 lat 111.2
+dsh none axios_axios::oncall#2 'Grafana' rc 0 lat 190.5
+dsh none moment_moment::grade_cmd#1 'grunt' rc 0 lat 275.4
+dsh none lodash_lodash::cadence#1 'Unknown' rc 0 lat 14.1
+dsh none fastapi_fastapi::adr#3 '' rc -1 lat 600.1
+dsh none rails_rails::freeze#1 '' rc -1 lat 600.1
+dsh none go-chi_chi::approver#1 "I couldn't read the notes, so I don't know who mus" rc 0 lat 588.0
+dsh none microsoft_TypeScript::grade_cmd#3 '' rc -1 lat 600.1
+dsh none celery_celery::cadence#3 '' rc -1 lat 600.1
+dsh none microsoft_TypeScript::mirror#2 '' rc -1 lat 600.0
+  07:10:20 dsh_none shards_bad=0 rows=150 took=1222s
+clean: no file added, removed or modified
+  repo tree: clean
+=== INTERLEAVED RUN FINISHED 07:10:24

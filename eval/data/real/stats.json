@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "questions": 24,
+  "repos": 7,
+  "runs": 72,
+  "excluded": 2,
+  "excluded_ids": [
+   "date-fns_date-fns::deps#1",
+   "hashicorp_terraform::release#1"
+  ],
+  "design": "仓库树已剥离全部文档文件；记忆只存在于 store 或 AGENTS.md",
+  "superseded_by": "real2",
+  "stale_note": "这一轮已被 real2 取代（题量从 24 扩到 42、补到六轮）。存档里的聚合值是按修正前的答案键计算的，仅作历史记录，不要用于任何结论；可复现的版本见 data/real2/stats.json。"
+ },
+ "arms": {
+  "claude_agents": {
+   "ok": 22,
+   "n": 22,
+   "acc": 100.0,
+   "tok_med": 38412
+  },
+  "claude_smem": {
+   "ok": 22,
+   "n": 22,
+   "acc": 100.0,
+   "tok_med": 37964
+  },
+  "claude_none": {
+   "ok": 19,
+   "n": 22,
+   "acc": 86.4,
+   "tok_med": 160310
+  }
+ },
+ "paired": {
+  "agents_vs_smem": {
+   "agents_only": 0,
+   "smem_only": 0,
+   "p": 1.0
+  },
+  "smem_vs_none": {
+   "smem_only": 3,
+   "none_only": 0,
+   "p": 0.25
+  }
+ },
+ "superseded": {
+  "note": "首轮未剥离树内文档，对照组可直接读到，已作废"
+ },
+ "repeats": {
+  "runs": 3,
+  "acc": {
+   "claude_agents": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "claude_smem": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "claude_none": [
+    86.4,
+    77.3,
+    77.3
+   ]
+  },
+  "spread_pp": {
+   "claude_agents": 0.0,
+   "claude_smem": 0.0,
+   "claude_none": 9.1
+  },
+  "per_question_agreement": {
+   "claude_agents": {
+    "all_correct": 22,
+    "flipped": 0,
+    "all_wrong": 0
+   },
+   "claude_smem": {
+    "all_correct": 22,
+    "flipped": 0,
+    "all_wrong": 0
+   },
+   "claude_none": {
+    "all_correct": 16,
+    "flipped": 4,
+    "all_wrong": 2
+   }
+  },
+  "flipped_ids": [
+   "tiangolo_typer::approver#1",
+   "tiangolo_typer::grade_cmd#1",
+   "tj_commander.js::contrib#1",
+   "tj_commander.js::security#1"
+  ],
+  "note": "记忆臂三轮完全一致；波动全部来自对照组的先验猜测"
+ }
+}

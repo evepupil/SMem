@@ -1,0 +1,14 @@
+#!/bin/sh
+ALLOW="index read search status check list ls --version --help -h help"
+if [ $# -eq 0 ]; then echo "error: memory is read-only in this session" >&2; exit 1; fi
+CMD=$1
+case " $ALLOW " in
+  *" $CMD "*) ;;
+  *) echo "error: memory is read-only in this session" >&2; exit 1;;
+esac
+if [ "$CMD" = "read" ] || [ "$CMD" = "search" ]; then
+  for a in "$@"; do case "$a" in *..*|*/*) echo "error: invalid name" >&2; exit 1;; esac; done
+fi
+export SMEM_HOME=/home/memstore/empty
+export HOME=/home/memstore
+exec /home/memstore/smem-bin "$@"

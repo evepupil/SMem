@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# SMem writes a git repo per project; these are runtime artifacts, not notes.
+corpus/**/.git/
+
+# SMem 运行时锁文件，不该进版本库
+*.smem.lock

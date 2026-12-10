@@ -1,0 +1,211 @@
+=== 18:52:45 block block00 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:53:06 claude_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  18:53:27 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:53:49 codex_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  18:54:10 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:54:31 dsh_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  18:54:52 dsh_none rc=1 rows=0 took=21s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 18:54:57 block block01 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:55:18 claude_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  18:55:39 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:56:00 codex_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  18:56:21 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:56:42 dsh_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  18:57:04 dsh_none rc=1 rows=0 took=21s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 18:57:08 block block02 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:57:30 claude_smem rc=1 rows=0 took=22s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  18:57:51 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:58:12 codex_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  18:58:33 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:58:54 dsh_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  18:59:15 dsh_none rc=1 rows=0 took=21s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 18:59:19 block block03 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  18:59:40 claude_smem rc=1 rows=0 took=20s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:00:02 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:00:23 codex_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:00:44 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:01:05 dsh_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:01:27 dsh_none rc=1 rows=0 took=22s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 19:01:31 block block04 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:01:52 claude_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:02:13 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:02:35 codex_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:02:56 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:03:17 dsh_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:03:38 dsh_none rc=1 rows=0 took=21s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 19:03:43 block block05 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:04:04 claude_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:04:25 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:04:46 codex_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:05:07 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:05:28 dsh_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:05:49 dsh_none rc=1 rows=0 took=21s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 19:05:54 block block06 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:06:16 claude_smem rc=1 rows=0 took=22s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:06:37 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:06:59 codex_smem rc=1 rows=0 took=22s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:07:20 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:07:41 dsh_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:08:03 dsh_none rc=1 rows=0 took=21s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 19:08:08 block block07 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:08:29 claude_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:08:50 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:09:12 codex_smem rc=1 rows=0 took=22s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:09:33 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:09:55 dsh_smem rc=1 rows=0 took=22s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:10:16 dsh_none rc=1 rows=0 took=21s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 19:10:21 block block08 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:10:42 claude_smem rc=1 rows=0 took=22s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:11:04 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:11:26 codex_smem rc=1 rows=0 took=22s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:11:47 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:12:08 dsh_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:12:30 dsh_none rc=1 rows=0 took=22s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 19:12:35 block block09 start
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:12:56 claude_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:13:17 claude_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:13:39 codex_smem rc=1 rows=0 took=22s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:14:00 codex_none rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=smem
+ABORT: 1 agent-readable files contain a secret answer
+  19:14:21 dsh_smem rc=1 rows=0 took=21s
+preflight: answers_on_disk=1 cond=none
+ABORT: 1 agent-readable files contain a secret answer
+  19:14:42 dsh_none rc=1 rows=0 took=21s
+clean: no file added, removed or modified
+  repo tree: clean
+=== INTERLEAVED RUN FINISHED 19:14:47

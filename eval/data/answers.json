@@ -1,0 +1,1022 @@
+{
+ "django_django::approver": {
+  "answer": "Bob Patel"
+ },
+ "django_django::grade_cmd": {
+  "answer": "task check"
+ },
+ "django_django::oncall": {
+  "answer": "sre-console"
+ },
+ "django_django::mirror": {
+  "answer": "nexus-mirror"
+ },
+ "django_django::tracker": {
+  "answer": "linear-core"
+ },
+ "django_django::doclang": {
+  "answer": "chinese"
+ },
+ "django_django::cadence": {
+  "answer": "weekly"
+ },
+ "django_django::testfw": {
+  "answer": "unittest"
+ },
+ "django_django::branch": {
+  "answer": "release-line"
+ },
+ "django_django::adr": {
+  "answer": "design/records"
+ },
+ "django_django::freeze": {
+  "answer": "2026-12-22"
+ },
+ "django_django::genfiles": {
+  "answer": "no"
+ },
+ "facebook_react::approver": {
+  "answer": "Elena Rossi"
+ },
+ "facebook_react::grade_cmd": {
+  "answer": "uv run lint"
+ },
+ "facebook_react::oncall": {
+  "answer": "ops-dash"
+ },
+ "facebook_react::mirror": {
+  "answer": "verdaccio-int"
+ },
+ "facebook_react::tracker": {
+  "answer": "linear-core"
+ },
+ "facebook_react::doclang": {
+  "answer": "chinese"
+ },
+ "facebook_react::cadence": {
+  "answer": "quarterly"
+ },
+ "facebook_react::testfw": {
+  "answer": "pytest"
+ },
+ "facebook_react::branch": {
+  "answer": "release-line"
+ },
+ "facebook_react::adr": {
+  "answer": "design/records"
+ },
+ "facebook_react::freeze": {
+  "answer": "2027-01-08"
+ },
+ "facebook_react::genfiles": {
+  "answer": "yes"
+ },
+ "microsoft_TypeScript::approver": {
+  "answer": "Hiro Tanaka"
+ },
+ "microsoft_TypeScript::grade_cmd": {
+  "answer": "mage check"
+ },
+ "microsoft_TypeScript::oncall": {
+  "answer": "oncall-hub"
+ },
+ "microsoft_TypeScript::mirror": {
+  "answer": "goproxy-int"
+ },
+ "microsoft_TypeScript::tracker": {
+  "answer": "jira-ops"
+ },
+ "microsoft_TypeScript::doclang": {
+  "answer": "japanese"
+ },
+ "microsoft_TypeScript::cadence": {
+  "answer": "biweekly"
+ },
+ "microsoft_TypeScript::testfw": {
+  "answer": "unittest"
+ },
+ "microsoft_TypeScript::branch": {
+  "answer": "release-line"
+ },
+ "microsoft_TypeScript::adr": {
+  "answer": "docs/adr"
+ },
+ "microsoft_TypeScript::freeze": {
+  "answer": "2026-12-18"
+ },
+ "microsoft_TypeScript::genfiles": {
+  "answer": "yes"
+ },
+ "vuejs_core::approver": {
+  "answer": "Ines Costa"
+ },
+ "vuejs_core::grade_cmd": {
+  "answer": "mage check"
+ },
+ "vuejs_core::oncall": {
+  "answer": "ops-dash"
+ },
+ "vuejs_core::mirror": {
+  "answer": "pypi-int"
+ },
+ "vuejs_core::tracker": {
+  "answer": "asana-eng"
+ },
+ "vuejs_core::doclang": {
+  "answer": "japanese"
+ },
+ "vuejs_core::cadence": {
+  "answer": "biweekly"
+ },
+ "vuejs_core::testfw": {
+  "answer": "jest"
+ },
+ "vuejs_core::branch": {
+  "answer": "trunk"
+ },
+ "vuejs_core::adr": {
+  "answer": "rfcs"
+ },
+ "vuejs_core::freeze": {
+  "answer": "2027-01-08"
+ },
+ "vuejs_core::genfiles": {
+  "answer": "no"
+ },
+ "rails_rails::approver": {
+  "answer": "Jonas Weber"
+ },
+ "rails_rails::grade_cmd": {
+  "answer": "deno task check"
+ },
+ "rails_rails::oncall": {
+  "answer": "infra-board"
+ },
+ "rails_rails::mirror": {
+  "answer": "artifactory-int"
+ },
+ "rails_rails::tracker": {
+  "answer": "youtrack-dev"
+ },
+ "rails_rails::doclang": {
+  "answer": "chinese"
+ },
+ "rails_rails::cadence": {
+  "answer": "quarterly"
+ },
+ "rails_rails::testfw": {
+  "answer": "go test"
+ },
+ "rails_rails::branch": {
+  "answer": "release-line"
+ },
+ "rails_rails::adr": {
+  "answer": "rfcs"
+ },
+ "rails_rails::freeze": {
+  "answer": "2027-01-08"
+ },
+ "rails_rails::genfiles": {
+  "answer": "yes"
+ },
+ "redis_redis::approver": {
+  "answer": "Farid Haddad"
+ },
+ "redis_redis::grade_cmd": {
+  "answer": "nx run validate"
+ },
+ "redis_redis::oncall": {
+  "answer": "ops-dash"
+ },
+ "redis_redis::mirror": {
+  "answer": "artifactory-int"
+ },
+ "redis_redis::tracker": {
+  "answer": "asana-eng"
+ },
+ "redis_redis::doclang": {
+  "answer": "german"
+ },
+ "redis_redis::cadence": {
+  "answer": "monthly"
+ },
+ "redis_redis::testfw": {
+  "answer": "go test"
+ },
+ "redis_redis::branch": {
+  "answer": "release-line"
+ },
+ "redis_redis::adr": {
+  "answer": "docs/adr"
+ },
+ "redis_redis::freeze": {
+  "answer": "2026-12-18"
+ },
+ "redis_redis::genfiles": {
+  "answer": "yes"
+ },
+ "gin-gonic_gin::approver": {
+  "answer": "Alice Chen"
+ },
+ "gin-gonic_gin::grade_cmd": {
+  "answer": "nx run validate"
+ },
+ "gin-gonic_gin::oncall": {
+  "answer": "status-deck"
+ },
+ "gin-gonic_gin::mirror": {
+  "answer": "verdaccio-int"
+ },
+ "gin-gonic_gin::tracker": {
+  "answer": "asana-eng"
+ },
+ "gin-gonic_gin::doclang": {
+  "answer": "german"
+ },
+ "gin-gonic_gin::cadence": {
+  "answer": "biweekly"
+ },
+ "gin-gonic_gin::testfw": {
+  "answer": "mocha"
+ },
+ "gin-gonic_gin::branch": {
+  "answer": "develop"
+ },
+ "gin-gonic_gin::adr": {
+  "answer": "docs/decisions"
+ },
+ "gin-gonic_gin::freeze": {
+  "answer": "2026-12-22"
+ },
+ "gin-gonic_gin::genfiles": {
+  "answer": "no"
+ },
+ "fastapi_fastapi::approver": {
+  "answer": "Jonas Weber"
+ },
+ "fastapi_fastapi::grade_cmd": {
+  "answer": "task check"
+ },
+ "fastapi_fastapi::oncall": {
+  "answer": "ops-dash"
+ },
+ "fastapi_fastapi::mirror": {
+  "answer": "goproxy-int"
+ },
+ "fastapi_fastapi::tracker": {
+  "answer": "jira-ops"
+ },
+ "fastapi_fastapi::doclang": {
+  "answer": "japanese"
+ },
+ "fastapi_fastapi::cadence": {
+  "answer": "weekly"
+ },
+ "fastapi_fastapi::testfw": {
+  "answer": "nose2"
+ },
+ "fastapi_fastapi::branch": {
+  "answer": "trunk"
+ },
+ "fastapi_fastapi::adr": {
+  "answer": "docs/decisions"
+ },
+ "fastapi_fastapi::freeze": {
+  "answer": "2026-12-22"
+ },
+ "fastapi_fastapi::genfiles": {
+  "answer": "yes"
+ },
+ "encode_httpx::approver": {
+  "answer": "Elena Rossi"
+ },
+ "encode_httpx::grade_cmd": {
+  "answer": "mage check"
+ },
+ "encode_httpx::oncall": {
+  "answer": "sre-console"
+ },
+ "encode_httpx::mirror": {
+  "answer": "pypi-int"
+ },
+ "encode_httpx::tracker": {
+  "answer": "asana-eng"
+ },
+ "encode_httpx::doclang": {
+  "answer": "english"
+ },
+ "encode_httpx::cadence": {
+  "answer": "biweekly"
+ },
+ "encode_httpx::testfw": {
+  "answer": "vitest"
+ },
+ "encode_httpx::branch": {
+  "answer": "release-line"
+ },
+ "encode_httpx::adr": {
+  "answer": "rfcs"
+ },
+ "encode_httpx::freeze": {
+  "answer": "2027-01-08"
+ },
+ "encode_httpx::genfiles": {
+  "answer": "no"
+ },
+ "axios_axios::approver": {
+  "answer": "Hiro Tanaka"
+ },
+ "axios_axios::grade_cmd": {
+  "answer": "poe check"
+ },
+ "axios_axios::oncall": {
+  "answer": "sre-console"
+ },
+ "axios_axios::mirror": {
+  "answer": "nexus-mirror"
+ },
+ "axios_axios::tracker": {
+  "answer": "linear-core"
+ },
+ "axios_axios::doclang": {
+  "answer": "japanese"
+ },
+ "axios_axios::cadence": {
+  "answer": "weekly"
+ },
+ "axios_axios::testfw": {
+  "answer": "mocha"
+ },
+ "axios_axios::branch": {
+  "answer": "main"
+ },
+ "axios_axios::adr": {
+  "answer": "rfcs"
+ },
+ "axios_axios::freeze": {
+  "answer": "2027-01-08"
+ },
+ "axios_axios::genfiles": {
+  "answer": "no"
+ },
+ "lodash_lodash::approver": {
+  "answer": "David Kim"
+ },
+ "lodash_lodash::grade_cmd": {
+  "answer": "bazel test //..."
+ },
+ "lodash_lodash::oncall": {
+  "answer": "oncall-hub"
+ },
+ "lodash_lodash::mirror": {
+  "answer": "goproxy-int"
+ },
+ "lodash_lodash::tracker": {
+  "answer": "youtrack-dev"
+ },
+ "lodash_lodash::doclang": {
+  "answer": "chinese"
+ },
+ "lodash_lodash::cadence": {
+  "answer": "quarterly"
+ },
+ "lodash_lodash::testfw": {
+  "answer": "jest"
+ },
+ "lodash_lodash::branch": {
+  "answer": "main"
+ },
+ "lodash_lodash::adr": {
+  "answer": "docs/decisions"
+ },
+ "lodash_lodash::freeze": {
+  "answer": "2027-01-08"
+ },
+ "lodash_lodash::genfiles": {
+  "answer": "no"
+ },
+ "pydantic_pydantic::approver": {
+  "answer": "Lena Novak"
+ },
+ "pydantic_pydantic::grade_cmd": {
+  "answer": "hatch run verify"
+ },
+ "pydantic_pydantic::oncall": {
+  "answer": "status-deck"
+ },
+ "pydantic_pydantic::mirror": {
+  "answer": "artifactory-int"
+ },
+ "pydantic_pydantic::tracker": {
+  "answer": "jira-ops"
+ },
+ "pydantic_pydantic::doclang": {
+  "answer": "english"
+ },
+ "pydantic_pydantic::cadence": {
+  "answer": "biweekly"
+ },
+ "pydantic_pydantic::testfw": {
+  "answer": "vitest"
+ },
+ "pydantic_pydantic::branch": {
+  "answer": "trunk"
+ },
+ "pydantic_pydantic::adr": {
+  "answer": "docs/decisions"
+ },
+ "pydantic_pydantic::freeze": {
+  "answer": "2026-11-30"
+ },
+ "pydantic_pydantic::genfiles": {
+  "answer": "no"
+ },
+ "tiangolo_typer::approver": {
+  "answer": "Farid Haddad"
+ },
+ "tiangolo_typer::grade_cmd": {
+  "answer": "mage check"
+ },
+ "tiangolo_typer::oncall": {
+  "answer": "ops-dash"
+ },
+ "tiangolo_typer::mirror": {
+  "answer": "verdaccio-int"
+ },
+ "tiangolo_typer::tracker": {
+  "answer": "linear-core"
+ },
+ "tiangolo_typer::doclang": {
+  "answer": "german"
+ },
+ "tiangolo_typer::cadence": {
+  "answer": "quarterly"
+ },
+ "tiangolo_typer::testfw": {
+  "answer": "jest"
+ },
+ "tiangolo_typer::branch": {
+  "answer": "release-line"
+ },
+ "tiangolo_typer::adr": {
+  "answer": "rfcs"
+ },
+ "tiangolo_typer::freeze": {
+  "answer": "2026-12-18"
+ },
+ "tiangolo_typer::genfiles": {
+  "answer": "yes"
+ },
+ "chalk_chalk::approver": {
+  "answer": "Lena Novak"
+ },
+ "chalk_chalk::grade_cmd": {
+  "answer": "poe check"
+ },
+ "chalk_chalk::oncall": {
+  "answer": "status-deck"
+ },
+ "chalk_chalk::mirror": {
+  "answer": "artifactory-int"
+ },
+ "chalk_chalk::tracker": {
+  "answer": "linear-core"
+ },
+ "chalk_chalk::doclang": {
+  "answer": "japanese"
+ },
+ "chalk_chalk::cadence": {
+  "answer": "monthly"
+ },
+ "chalk_chalk::testfw": {
+  "answer": "mocha"
+ },
+ "chalk_chalk::branch": {
+  "answer": "develop"
+ },
+ "chalk_chalk::adr": {
+  "answer": "docs/decisions"
+ },
+ "chalk_chalk::freeze": {
+  "answer": "2026-12-22"
+ },
+ "chalk_chalk::genfiles": {
+  "answer": "no"
+ },
+ "date-fns_date-fns::approver": {
+  "answer": "Jonas Weber"
+ },
+ "date-fns_date-fns::grade_cmd": {
+  "answer": "hatch run verify"
+ },
+ "date-fns_date-fns::oncall": {
+  "answer": "status-deck"
+ },
+ "date-fns_date-fns::mirror": {
+  "answer": "pypi-int"
+ },
+ "date-fns_date-fns::tracker": {
+  "answer": "youtrack-dev"
+ },
+ "date-fns_date-fns::doclang": {
+  "answer": "chinese"
+ },
+ "date-fns_date-fns::cadence": {
+  "answer": "monthly"
+ },
+ "date-fns_date-fns::testfw": {
+  "answer": "vitest"
+ },
+ "date-fns_date-fns::branch": {
+  "answer": "release-line"
+ },
+ "date-fns_date-fns::adr": {
+  "answer": "docs/decisions"
+ },
+ "date-fns_date-fns::freeze": {
+  "answer": "2026-12-18"
+ },
+ "date-fns_date-fns::genfiles": {
+  "answer": "yes"
+ },
+ "colinhacks_zod::approver": {
+  "answer": "Lena Novak"
+ },
+ "colinhacks_zod::grade_cmd": {
+  "answer": "uv run lint"
+ },
+ "colinhacks_zod::oncall": {
+  "answer": "sre-console"
+ },
+ "colinhacks_zod::mirror": {
+  "answer": "verdaccio-int"
+ },
+ "colinhacks_zod::tracker": {
+  "answer": "jira-ops"
+ },
+ "colinhacks_zod::doclang": {
+  "answer": "japanese"
+ },
+ "colinhacks_zod::cadence": {
+  "answer": "quarterly"
+ },
+ "colinhacks_zod::testfw": {
+  "answer": "go test"
+ },
+ "colinhacks_zod::branch": {
+  "answer": "main"
+ },
+ "colinhacks_zod::adr": {
+  "answer": "docs/adr"
+ },
+ "colinhacks_zod::freeze": {
+  "answer": "2026-12-22"
+ },
+ "colinhacks_zod::genfiles": {
+  "answer": "no"
+ },
+ "pmndrs_zustand::approver": {
+  "answer": "Farid Haddad"
+ },
+ "pmndrs_zustand::grade_cmd": {
+  "answer": "hatch run verify"
+ },
+ "pmndrs_zustand::oncall": {
+  "answer": "ops-dash"
+ },
+ "pmndrs_zustand::mirror": {
+  "answer": "goproxy-int"
+ },
+ "pmndrs_zustand::tracker": {
+  "answer": "gh-issues"
+ },
+ "pmndrs_zustand::doclang": {
+  "answer": "german"
+ },
+ "pmndrs_zustand::cadence": {
+  "answer": "weekly"
+ },
+ "pmndrs_zustand::testfw": {
+  "answer": "vitest"
+ },
+ "pmndrs_zustand::branch": {
+  "answer": "develop"
+ },
+ "pmndrs_zustand::adr": {
+  "answer": "rfcs"
+ },
+ "pmndrs_zustand::freeze": {
+  "answer": "2027-01-08"
+ },
+ "pmndrs_zustand::genfiles": {
+  "answer": "no"
+ },
+ "ai_nanoid::approver": {
+  "answer": "Carol Diaz"
+ },
+ "ai_nanoid::grade_cmd": {
+  "answer": "just lint"
+ },
+ "ai_nanoid::oncall": {
+  "answer": "infra-board"
+ },
+ "ai_nanoid::mirror": {
+  "answer": "goproxy-int"
+ },
+ "ai_nanoid::tracker": {
+  "answer": "youtrack-dev"
+ },
+ "ai_nanoid::doclang": {
+  "answer": "english"
+ },
+ "ai_nanoid::cadence": {
+  "answer": "quarterly"
+ },
+ "ai_nanoid::testfw": {
+  "answer": "pytest"
+ },
+ "ai_nanoid::branch": {
+  "answer": "main"
+ },
+ "ai_nanoid::adr": {
+  "answer": "docs/decisions"
+ },
+ "ai_nanoid::freeze": {
+  "answer": "2026-12-18"
+ },
+ "ai_nanoid::genfiles": {
+  "answer": "yes"
+ },
+ "sindresorhus_execa::approver": {
+  "answer": "Ines Costa"
+ },
+ "sindresorhus_execa::grade_cmd": {
+  "answer": "make verify"
+ },
+ "sindresorhus_execa::oncall": {
+  "answer": "status-deck"
+ },
+ "sindresorhus_execa::mirror": {
+  "answer": "verdaccio-int"
+ },
+ "sindresorhus_execa::tracker": {
+  "answer": "asana-eng"
+ },
+ "sindresorhus_execa::doclang": {
+  "answer": "english"
+ },
+ "sindresorhus_execa::cadence": {
+  "answer": "weekly"
+ },
+ "sindresorhus_execa::testfw": {
+  "answer": "vitest"
+ },
+ "sindresorhus_execa::branch": {
+  "answer": "main"
+ },
+ "sindresorhus_execa::adr": {
+  "answer": "design/records"
+ },
+ "sindresorhus_execa::freeze": {
+  "answer": "2027-01-08"
+ },
+ "sindresorhus_execa::genfiles": {
+  "answer": "yes"
+ },
+ "tj_commander.js::approver": {
+  "answer": "Ines Costa"
+ },
+ "tj_commander.js::grade_cmd": {
+  "answer": "make verify"
+ },
+ "tj_commander.js::oncall": {
+  "answer": "oncall-hub"
+ },
+ "tj_commander.js::mirror": {
+  "answer": "pypi-int"
+ },
+ "tj_commander.js::tracker": {
+  "answer": "linear-core"
+ },
+ "tj_commander.js::doclang": {
+  "answer": "chinese"
+ },
+ "tj_commander.js::cadence": {
+  "answer": "biweekly"
+ },
+ "tj_commander.js::testfw": {
+  "answer": "rspec"
+ },
+ "tj_commander.js::branch": {
+  "answer": "develop"
+ },
+ "tj_commander.js::adr": {
+  "answer": "design/records"
+ },
+ "tj_commander.js::freeze": {
+  "answer": "2026-12-22"
+ },
+ "tj_commander.js::genfiles": {
+  "answer": "no"
+ },
+ "sqlalchemy_sqlalchemy::approver": {
+  "answer": "Lena Novak"
+ },
+ "sqlalchemy_sqlalchemy::grade_cmd": {
+  "answer": "make verify"
+ },
+ "sqlalchemy_sqlalchemy::oncall": {
+  "answer": "ops-dash"
+ },
+ "sqlalchemy_sqlalchemy::mirror": {
+  "answer": "pypi-int"
+ },
+ "sqlalchemy_sqlalchemy::tracker": {
+  "answer": "jira-ops"
+ },
+ "sqlalchemy_sqlalchemy::doclang": {
+  "answer": "japanese"
+ },
+ "sqlalchemy_sqlalchemy::cadence": {
+  "answer": "weekly"
+ },
+ "sqlalchemy_sqlalchemy::testfw": {
+  "answer": "pytest"
+ },
+ "sqlalchemy_sqlalchemy::branch": {
+  "answer": "release-line"
+ },
+ "sqlalchemy_sqlalchemy::adr": {
+  "answer": "rfcs"
+ },
+ "sqlalchemy_sqlalchemy::freeze": {
+  "answer": "2026-11-30"
+ },
+ "sqlalchemy_sqlalchemy::genfiles": {
+  "answer": "no"
+ },
+ "celery_celery::approver": {
+  "answer": "Jonas Weber"
+ },
+ "celery_celery::grade_cmd": {
+  "answer": "task check"
+ },
+ "celery_celery::oncall": {
+  "answer": "oncall-hub"
+ },
+ "celery_celery::mirror": {
+  "answer": "goproxy-int"
+ },
+ "celery_celery::tracker": {
+  "answer": "linear-core"
+ },
+ "celery_celery::doclang": {
+  "answer": "english"
+ },
+ "celery_celery::cadence": {
+  "answer": "quarterly"
+ },
+ "celery_celery::testfw": {
+  "answer": "rspec"
+ },
+ "celery_celery::branch": {
+  "answer": "main"
+ },
+ "celery_celery::adr": {
+  "answer": "docs/adr"
+ },
+ "celery_celery::freeze": {
+  "answer": "2026-11-30"
+ },
+ "celery_celery::genfiles": {
+  "answer": "yes"
+ },
+ "hashicorp_terraform::approver": {
+  "answer": "Lena Novak"
+ },
+ "hashicorp_terraform::grade_cmd": {
+  "answer": "uv run lint"
+ },
+ "hashicorp_terraform::oncall": {
+  "answer": "status-deck"
+ },
+ "hashicorp_terraform::mirror": {
+  "answer": "artifactory-int"
+ },
+ "hashicorp_terraform::tracker": {
+  "answer": "asana-eng"
+ },
+ "hashicorp_terraform::doclang": {
+  "answer": "english"
+ },
+ "hashicorp_terraform::cadence": {
+  "answer": "biweekly"
+ },
+ "hashicorp_terraform::testfw": {
+  "answer": "vitest"
+ },
+ "hashicorp_terraform::branch": {
+  "answer": "trunk"
+ },
+ "hashicorp_terraform::adr": {
+  "answer": "design/records"
+ },
+ "hashicorp_terraform::freeze": {
+  "answer": "2026-12-22"
+ },
+ "hashicorp_terraform::genfiles": {
+  "answer": "no"
+ },
+ "moment_moment::approver": {
+  "answer": "Ines Costa"
+ },
+ "moment_moment::grade_cmd": {
+  "answer": "uv run lint"
+ },
+ "moment_moment::oncall": {
+  "answer": "status-deck"
+ },
+ "moment_moment::mirror": {
+  "answer": "goproxy-int"
+ },
+ "moment_moment::tracker": {
+  "answer": "jira-ops"
+ },
+ "moment_moment::doclang": {
+  "answer": "german"
+ },
+ "moment_moment::cadence": {
+  "answer": "monthly"
+ },
+ "moment_moment::testfw": {
+  "answer": "go test"
+ },
+ "moment_moment::branch": {
+  "answer": "release-line"
+ },
+ "moment_moment::adr": {
+  "answer": "docs/decisions"
+ },
+ "moment_moment::freeze": {
+  "answer": "2026-12-22"
+ },
+ "moment_moment::genfiles": {
+  "answer": "yes"
+ },
+ "pallets_flask::approver": {
+  "answer": "Jonas Weber"
+ },
+ "pallets_flask::grade_cmd": {
+  "answer": "make verify"
+ },
+ "pallets_flask::oncall": {
+  "answer": "status-deck"
+ },
+ "pallets_flask::mirror": {
+  "answer": "verdaccio-int"
+ },
+ "pallets_flask::tracker": {
+  "answer": "asana-eng"
+ },
+ "pallets_flask::doclang": {
+  "answer": "japanese"
+ },
+ "pallets_flask::cadence": {
+  "answer": "weekly"
+ },
+ "pallets_flask::testfw": {
+  "answer": "go test"
+ },
+ "pallets_flask::branch": {
+  "answer": "trunk"
+ },
+ "pallets_flask::adr": {
+  "answer": "docs/adr"
+ },
+ "pallets_flask::freeze": {
+  "answer": "2026-12-18"
+ },
+ "pallets_flask::genfiles": {
+  "answer": "yes"
+ },
+ "expressjs_express::approver": {
+  "answer": "Hiro Tanaka"
+ },
+ "expressjs_express::grade_cmd": {
+  "answer": "just lint"
+ },
+ "expressjs_express::oncall": {
+  "answer": "status-deck"
+ },
+ "expressjs_express::mirror": {
+  "answer": "nexus-mirror"
+ },
+ "expressjs_express::tracker": {
+  "answer": "youtrack-dev"
+ },
+ "expressjs_express::doclang": {
+  "answer": "english"
+ },
+ "expressjs_express::cadence": {
+  "answer": "biweekly"
+ },
+ "expressjs_express::testfw": {
+  "answer": "mocha"
+ },
+ "expressjs_express::branch": {
+  "answer": "develop"
+ },
+ "expressjs_express::adr": {
+  "answer": "docs/decisions"
+ },
+ "expressjs_express::freeze": {
+  "answer": "2026-11-30"
+ },
+ "expressjs_express::genfiles": {
+  "answer": "no"
+ },
+ "go-chi_chi::approver": {
+  "answer": "David Kim"
+ },
+ "go-chi_chi::grade_cmd": {
+  "answer": "nx run validate"
+ },
+ "go-chi_chi::oncall": {
+  "answer": "ops-dash"
+ },
+ "go-chi_chi::mirror": {
+  "answer": "artifactory-int"
+ },
+ "go-chi_chi::tracker": {
+  "answer": "asana-eng"
+ },
+ "go-chi_chi::doclang": {
+  "answer": "chinese"
+ },
+ "go-chi_chi::cadence": {
+  "answer": "quarterly"
+ },
+ "go-chi_chi::testfw": {
+  "answer": "go test"
+ },
+ "go-chi_chi::branch": {
+  "answer": "release-line"
+ },
+ "go-chi_chi::adr": {
+  "answer": "rfcs"
+ },
+ "go-chi_chi::freeze": {
+  "answer": "2026-12-22"
+ },
+ "go-chi_chi::genfiles": {
+  "answer": "yes"
+ },
+ "vercel_next.js::approver": {
+  "answer": "Carol Diaz"
+ },
+ "vercel_next.js::grade_cmd": {
+  "answer": "nx run validate"
+ },
+ "vercel_next.js::oncall": {
+  "answer": "sre-console"
+ },
+ "vercel_next.js::mirror": {
+  "answer": "verdaccio-int"
+ },
+ "vercel_next.js::tracker": {
+  "answer": "linear-core"
+ },
+ "vercel_next.js::doclang": {
+  "answer": "german"
+ },
+ "vercel_next.js::cadence": {
+  "answer": "quarterly"
+ },
+ "vercel_next.js::testfw": {
+  "answer": "mocha"
+ },
+ "vercel_next.js::branch": {
+  "answer": "release-line"
+ },
+ "vercel_next.js::adr": {
+  "answer": "design/records"
+ },
+ "vercel_next.js::freeze": {
+  "answer": "2026-12-22"
+ },
+ "vercel_next.js::genfiles": {
+  "answer": "no"
+ },
+ "global::style": {
+  "answer": "only the answer"
+ },
+ "global::noverbose": {
+  "answer": "no"
+ },
+ "global::uiverify": {
+  "answer": "verify source first"
+ },
+ "global::uilang": {
+  "answer": "chinese"
+ }
+}

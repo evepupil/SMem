@@ -1,0 +1,10 @@
+#!/bin/sh
+# Run a command with a private, empty /tmp and /var/tmp.
+# Root creates the mount namespace (unprivileged users cannot), then we drop to
+# the unprivileged agent uid so harnesses see a normal, non-root identity.
+set -e
+exec unshare --mount --propagation private /bin/sh -c '
+  mount -t tmpfs -o mode=1777 tmpfs /tmp
+  mount -t tmpfs -o mode=1777 tmpfs /var/tmp 2>/dev/null || true
+  exec setpriv --reuid=1001 --regid=1001 --clear-groups -- "$@"
+' -- "$@"

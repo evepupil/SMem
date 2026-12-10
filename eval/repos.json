@@ -1,0 +1,176 @@
+{
+ "ai_nanoid": {
+  "files": 46,
+  "bytes": 226747,
+  "digest": "77b13926f90f3fb5",
+  "url": "https://github.com/ai/nanoid.git",
+  "commit": "ad8bc48da1da1e07398c8ad830c9020f6a8d10d2"
+ },
+ "axios_axios": {
+  "files": 1,
+  "bytes": 116,
+  "digest": "6d389ef5bd52a174",
+  "url": "https://github.com/axios/axios.git"
+ },
+ "celery_celery": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/celery/celery.git"
+ },
+ "chalk_chalk": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/chalk/chalk.git"
+ },
+ "colinhacks_zod": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/colinhacks/zod.git"
+ },
+ "date-fns_date-fns": {
+  "files": 2070,
+  "bytes": 11282025,
+  "digest": "ea529236d71b650a",
+  "url": "https://github.com/date-fns/date-fns.git",
+  "commit": "a9739fb3e5384a810e90d7376446f6d84ecc5029"
+ },
+ "django_django": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/django/django.git"
+ },
+ "encode_httpx": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/encode/httpx.git"
+ },
+ "expressjs_express": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/expressjs/express.git"
+ },
+ "facebook_react": {
+  "files": 7280,
+  "bytes": 40426372,
+  "digest": "8c27efcfa326f729",
+  "url": "https://github.com/facebook/react.git"
+ },
+ "fastapi_fastapi": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/fastapi/fastapi.git"
+ },
+ "gin-gonic_gin": {
+  "files": 2,
+  "bytes": 270,
+  "digest": "9ea284884d7986df",
+  "url": "https://github.com/gin-gonic/gin.git"
+ },
+ "go-chi_chi": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/go-chi/chi.git"
+ },
+ "hashicorp_terraform": {
+  "files": 5673,
+  "bytes": 27274339,
+  "digest": "07b7c7e5d1d3d7c8",
+  "url": "https://github.com/hashicorp/terraform.git",
+  "commit": "b07e3171bff445f459e8ccfbc4b42ae50ac78114"
+ },
+ "lodash_lodash": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/lodash/lodash.git"
+ },
+ "microsoft_TypeScript": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/microsoft/TypeScript.git"
+ },
+ "moment_moment": {
+  "files": 572,
+  "bytes": 8382755,
+  "digest": "48db68012898b110",
+  "url": "https://github.com/moment/moment.git",
+  "commit": "c41dd27a463ce4ceb8742cd95e41c5e0c2e91131"
+ },
+ "pallets_flask": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/pallets/flask.git"
+ },
+ "pmndrs_zustand": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/pmndrs/zustand.git"
+ },
+ "pydantic_pydantic": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/pydantic/pydantic.git"
+ },
+ "rails_rails": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/rails/rails.git"
+ },
+ "redis_redis": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/redis/redis.git"
+ },
+ "sindresorhus_execa": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/sindresorhus/execa.git"
+ },
+ "sqlalchemy_sqlalchemy": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/sqlalchemy/sqlalchemy.git"
+ },
+ "tiangolo_typer": {
+  "files": 784,
+  "bytes": 2086016,
+  "digest": "63f6f77908eff0df",
+  "url": "https://github.com/tiangolo/typer.git",
+  "commit": "6d6383fca42f7f451cc04c49b7bf828e18245a53"
+ },
+ "tj_commander.js": {
+  "files": 220,
+  "bytes": 1006136,
+  "digest": "f15ab77161a57b3d",
+  "url": "https://github.com/tj/commander.js.git",
+  "commit": "a5a7dc084d4d2b7932e85ca049c5204e50a2c721"
+ },
+ "vercel_next.js": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/vercel/next.js.git"
+ },
+ "vuejs_core": {
+  "files": 0,
+  "bytes": 0,
+  "digest": "e3b0c44298fc1c14",
+  "url": "https://github.com/vuejs/core.git"
+ }
+}
