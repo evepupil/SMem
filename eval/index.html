@@ -1,0 +1,605 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3acf0">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<title>SMem 实测报告 · 跨 Agent 记忆底座</title>
+<meta name="description" content="对 evepupil/SMem v2.0.0 的第三方独立评测：3 个 harness、5 个语料、4,122 次运行。结论：记忆让 agent 少犯错，但功劳属于可读取的文档形态，不是检索质量。">
+<meta property="og:title" content="SMem 实测报告">
+<meta property="og:description" content="3 个 harness、5 个语料、4,122 次运行。结论对 SMem 不完全有利，如实发布。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- media=print + onload 换成 all：字体样式表不阻塞首屏。企微/钉钉/飞书
+     内置 WebView 在大陆网络访问 fonts.googleapis.com 会挂到超时，
+     阻塞加载就是数秒白屏；取不到时回落到系统字体，不影响阅读。 -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --sodium:#f3acf0;--ink:#0a0a0a;--paper:#fff;
+  --blue:#2370e8;--pink:#d873b3;--green:#2ba676;--lavender:#a98bf7;
+  --coral:#ff5a5a;--mint:#22c98a;--amber:#f5b700;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--s9:128px;
+  --cols:4;--gutter:10px;--margin:16px;--sec-pad:64px;--header-h:56px;
+  --bg:var(--sodium);--fg:var(--ink);--focus:var(--ink);
+  --rule-color:var(--ink);--rule:1px solid var(--rule-color);--rule-strong:2px solid var(--rule-color);
+  --font-sans:"Inter Tight","Noto Sans SC","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media(min-width:390px){:root{--gutter:12px}}
+@media(min-width:768px){:root{--cols:8;--gutter:12px;--margin:20px;--sec-pad:80px;--header-h:64px}}
+@media(min-width:1024px){:root{--cols:12;--gutter:16px;--margin:24px;--sec-pad:96px}}
+@media(min-width:1440px){:root{--margin:28px;--sec-pad:120px}}
+*,:before,:after{box-sizing:border-box;border-radius:0}
+html{font-family:var(--font-sans);background:var(--sodium);color:var(--ink);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-size:16px;
+  scroll-padding-top:80px;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent}
+body{padding:0;padding-top:calc(var(--header-h) + env(safe-area-inset-top));
+  background:var(--bg);color:var(--fg);margin:0;font-weight:400;line-height:1.5;
+  overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dt,dd,figure,figcaption,blockquote,pre{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button{color:inherit;background:0 0;border:0;border-radius:0;margin:0;padding:0;
+  font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[data-surface=sodium]{--bg:var(--sodium);--fg:var(--ink);--focus:var(--ink);--rule-color:var(--ink);
+  --rule:1px solid var(--ink);--rule-strong:2px solid var(--ink);background:var(--sodium);color:var(--ink)}
+[data-surface=paper]{--bg:var(--paper);--fg:var(--ink);--focus:var(--ink);--rule-color:var(--ink);
+  --rule:1px solid var(--ink);--rule-strong:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+[data-surface=ink]{--bg:var(--ink);--fg:var(--sodium);--focus:var(--sodium);--rule-color:var(--sodium);
+  --rule:1px solid var(--sodium);--rule-strong:2px solid var(--sodium);background:var(--ink);color:var(--sodium)}
+.t-micro{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"zero" 1;
+  font-size:clamp(.75rem,.72rem + .1vw,.8125rem);font-weight:500;line-height:1.3}
+.t-small{letter-spacing:-.005em;font-size:clamp(.875rem,.83rem + .2vw,.9375rem);font-weight:500;line-height:1.4}
+.t-body{max-width:66ch;font-size:clamp(1rem,.94rem + .25vw,1.125rem);font-weight:400;line-height:1.62}
+.t-lead{letter-spacing:-.02em;font-size:clamp(1.2rem,.95rem + .85vw,1.55rem);font-weight:500;line-height:1.2}
+.t-h2{letter-spacing:-.02em;text-wrap:balance;font-size:clamp(1.55rem,1rem + 1.8vw,2.25rem);
+  font-weight:600;line-height:1.24}
+.t-h1{letter-spacing:-.03em;text-wrap:balance;font-size:clamp(2.25rem,1.2rem + 3.4vw,4rem);
+  font-weight:600;line-height:1.06}
+.t-mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"zero" 1}
+.visually-hidden{clip:rect(0 0 0 0);white-space:nowrap;border:0;width:1px;height:1px;
+  margin:-1px;padding:0;position:absolute;overflow:hidden}
+.skip-link{top:8px;left:var(--margin);z-index:200;background:var(--ink);color:var(--sodium);
+  padding:0 var(--s3);align-items:center;height:44px;font-size:.875rem;font-weight:600;
+  display:inline-flex;position:fixed;transform:translateY(-200%)}
+.skip-link:focus{outline:3px solid var(--sodium);outline-offset:3px;transform:translateY(0)}
+
+.grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter);
+  padding-inline:calc(var(--margin) + env(safe-area-inset-left))
+                calc(var(--margin) + env(safe-area-inset-right));
+  width:100%;display:grid}
+.sec{padding-block:var(--sec-pad)}
+.sub-sec{padding-top:var(--s6);padding-bottom:var(--sec-pad)}
+@media(min-width:1024px){.sub-sec{padding-top:var(--s7)}}
+.col-full{grid-column:1/-1}
+.col-1-4,.col-5-12{grid-column:1/-1}
+@media(min-width:768px){.col-1-4{grid-column:1/5}.col-5-8{grid-column:5/9}
+  .col-1-3{grid-column:1/4}.col-5-12{grid-column:5/13}.col-7-12{grid-column:7/13}
+  .col-9-12{grid-column:9/13}}
+@media(min-width:1024px){.col-1-4{grid-column:1/5}.col-5-8{grid-column:5/9}
+  .col-1-3{grid-column:1/4}.col-5-12{grid-column:5/13}.col-7-12{grid-column:7/13}
+  .col-9-12{grid-column:9/13}}
+
+.site-header{height:calc(var(--header-h) + env(safe-area-inset-top));
+  padding-top:env(safe-area-inset-top);z-index:50;align-items:center;display:flex;
+  position:fixed;top:0;left:0;right:0;background:var(--bg);color:var(--fg);
+  transition:background-color .14s,color .14s}
+.header-grid{align-items:center}
+.logo-link{grid-column:1/4;grid-row:1;justify-self:start;align-items:center;
+  min-height:24px;padding:6px 0;display:inline-flex;color:var(--fg)}
+.logo-pixel{height:22px;width:auto;display:block;overflow:visible}
+@media(min-width:768px){.logo-pixel{height:26px}}
+.main-nav{display:none}
+.header-actions{justify-self:end;grid-column:-5/-1;grid-row:1;display:flex;
+  gap:var(--s3);align-items:center}
+/* 上游 <1024 会把桌面 actions 整组隐藏、只留图标 + 菜单；报告的
+   PR #1 / 复现实验 收进 overlay，页头在 320 宽也不碰撞。 */
+@media(max-width:767px){.header-actions .btn-outline,.header-actions .btn-primary{display:none}}
+@media(min-width:1024px){.logo-link{grid-column:1/3}
+  .main-nav{display:flex;gap:var(--s3);grid-column:3/9;grid-row:1;align-items:center}
+  .header-actions{grid-column:9/13}}
+.main-nav a{position:relative}
+.main-nav a:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;
+  background:currentColor;transform:scaleX(0);transform-origin:0}
+.main-nav a:hover:after,.main-nav a:focus-visible:after{transform:scaleX(1);
+  transition:transform .18s steps(6,end)}
+.menu-overlay{display:none;z-index:90;background:var(--sodium);color:var(--ink);
+  padding-bottom:var(--s6);flex-direction:column;position:fixed;inset:0;overflow-y:auto;
+  overscroll-behavior:contain}
+html.menu-open{overflow:hidden}
+.menu-overlay.is-open{display:flex}
+.menu-overlay-top{height:calc(var(--header-h) + env(safe-area-inset-top));
+  padding-top:env(safe-area-inset-top);flex-shrink:0;align-items:center;display:flex}
+.menu-overlay-links{margin-top:var(--s6);row-gap:var(--s3);
+  padding-inline:calc(var(--margin) + env(safe-area-inset-left))
+                calc(var(--margin) + env(safe-area-inset-right));
+  display:grid;grid-template-columns:1fr}
+.menu-overlay-actions{display:flex;gap:var(--s3);flex-wrap:wrap;
+  padding-inline:calc(var(--margin) + env(safe-area-inset-left))
+                calc(var(--margin) + env(safe-area-inset-right));
+  margin-top:var(--s5)}
+.menu-overlay-links a{font-size:clamp(1.55rem,1rem + 1.8vw,2.25rem);font-weight:600;
+  letter-spacing:-.02em;line-height:1.24;padding-block:var(--s2);border-bottom:var(--rule)}
+.menu-btn{min-width:44px;min-height:44px;padding:0 var(--s2);font-weight:600;
+  justify-content:flex-end;align-items:center;display:inline-flex}
+.menu-btn-wrap{justify-self:end;grid-column:-2/-1;display:flex;align-items:center}
+@media(min-width:1024px){.menu-btn-wrap{display:none}}
+.btn-outline{display:inline-flex;align-items:center;height:38px;padding:0 16px;
+  border:1px solid currentColor;font-weight:600;
+  transition:background-color .14s,color .14s,border-color .14s}
+.btn-outline:hover{background:var(--ink);color:var(--sodium);border-color:var(--ink)}
+[data-surface=ink] .btn-outline:hover{background:var(--sodium);color:var(--ink);
+  border-color:var(--sodium)}
+.btn-primary{display:inline-flex;align-items:center;height:38px;padding:0 16px;
+  background:var(--ink);color:var(--sodium);font-weight:600;
+  position:relative;overflow:hidden}
+.btn-primary:before{content:"";position:absolute;inset:0;z-index:0;background:var(--blue);
+  transform:scaleX(0);transform-origin:0}
+.btn-primary:hover:before{transition:transform .22s steps(6,end);transform:scaleX(1)}
+.btn-primary:hover{color:var(--paper)}
+.btn-primary>span{position:relative;z-index:1}
+.btn-primary:active{transform:translateY(1px)}
+.hero-cta-col .btn-outline,.hero-cta-col .btn-primary{height:46px;padding:0 20px}
+[data-surface=ink] .btn-primary{background:var(--sodium);color:var(--ink)}
+
+.hero-sec{padding-inline:calc(var(--margin) + env(safe-area-inset-left))
+             calc(var(--margin) + env(safe-area-inset-right));
+  padding-top:var(--s4);padding-bottom:var(--s6)}
+@media(min-width:1024px){.hero-sec{min-height:calc(100svh - var(--header-h));
+  min-height:calc(100dvh - var(--header-h));
+  flex-direction:column;justify-content:space-between;display:flex}}
+.hero-top-meta{margin-bottom:var(--s3);grid-column:1/-1}
+.hero-top-date{text-align:left;grid-column:1/-1}
+@media(min-width:768px){.hero-top-meta{grid-column:1/6;margin-bottom:0}
+  .hero-top-date{text-align:right;grid-column:6/9}}
+@media(min-width:1024px){.hero-top-meta{grid-column:1/7}.hero-top-date{grid-column:9/13}}
+.repo-link{border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);
+  white-space:nowrap;align-items:center;gap:8px;padding:8px 14px;font-weight:600;
+  display:inline-flex;transition:background-color .14s,color .14s}
+.repo-link:hover{background:var(--ink);color:var(--sodium)}
+.hero-display-wrap{margin-top:var(--s5)}
+.hero-pixel{width:100%;height:auto;max-height:min(40vw,420px);display:block}
+.hero-sub-row{margin-top:var(--s3);align-items:center;row-gap:var(--s2)}
+.hero-caption{grid-column:1/-1}
+.cmd-strip{align-items:center;display:flex;flex-wrap:wrap;grid-column:1/-1;margin-top:var(--s2)}
+.cmd-inline{display:inline-flex;align-items:center;gap:var(--s2);border:1px solid var(--ink);
+  background:var(--paper);color:var(--ink);font-family:var(--font-mono);
+  padding:6px 12px;font-size:.85rem}
+[data-surface=ink] .cmd-inline{border-color:var(--sodium);background:var(--ink);color:var(--sodium)}
+@media(min-width:768px){.hero-caption{grid-column:1/5}.cmd-strip{grid-column:5/13;
+  justify-content:flex-end;margin-top:0}}
+.hero-bottom-row{margin-top:var(--s6);align-items:end;row-gap:var(--s4)}
+.hero-cta-col{display:flex;gap:var(--s3);flex-wrap:wrap;grid-column:1/-1;align-items:center}
+.hero-split-wrap{grid-column:1/-1}
+@media(min-width:1024px){.hero-cta-col{grid-column:1/5}.hero-split-wrap{grid-column:6/13}}
+.split-line{flex-direction:column;margin-bottom:4px;display:flex}
+@media(min-width:768px){.split-line{justify-content:space-between;align-items:baseline;
+  gap:var(--s4);flex-direction:row}.split-line .frag-right{text-align:right}
+  .split-line.only-right{justify-content:flex-end}}
+
+.sec-head{margin-bottom:var(--s6)}
+.sec-head .idx{white-space:nowrap}
+.sec-head h2{grid-column:1/-1}
+@media(min-width:768px){.sec-head .idx{grid-column:1/4}.sec-head h2{grid-column:5/13}}
+.sec-body{grid-column:1/-1}
+@media(min-width:1024px){.sec-body.col-5-12{grid-column:5/13}}
+
+.about-paras{row-gap:var(--s4)}
+.about-para-1,.about-para-2{grid-column:1/-1}
+@media(min-width:1024px){.about-para-1{grid-column:5/9}.about-para-2{grid-column:9/13}}
+.pain-list{margin-top:var(--s6);border-top:var(--rule)}
+.pain-row{gap:var(--s2);padding-block:var(--s4);border-bottom:var(--rule);grid-column:1/-1;
+  grid-template-columns:1fr;display:grid}
+@media(min-width:768px){.pain-row{gap:var(--s4);grid-template-columns:160px 1fr 1fr;align-items:baseline}}
+
+.stats-items{margin-top:var(--s5);gap:var(--s5) var(--gutter);grid-column:1/-1;
+  grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+@media(min-width:768px){.stats-items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){.stats-items{grid-column:3/13;grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stats-cap,.stats-lead{grid-column:1/-1}
+@media(min-width:1024px){.stats-cap{grid-column:1/4}.stats-lead{grid-column:5/13}}
+.stat-pixel{height:clamp(36px,4.5vw,56px);width:auto;display:block;max-width:100%}
+.stat-label{margin-top:var(--s2)}
+
+.data-grid{gap:var(--s3) var(--gutter);grid-column:1/-1;
+  grid-template-columns:1fr;display:grid}
+@media(min-width:768px){.data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.data-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.obj{border-top:var(--rule-strong)}
+.obj-row{padding-block:var(--s3);border-bottom:var(--rule);
+  grid-template-columns:1fr;display:grid;gap:var(--s2)}
+@media(min-width:768px){.obj-row{grid-template-columns:160px 1fr;gap:var(--s4)}}
+.obj-row dt{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.02em;opacity:.75}
+
+.tw{overflow-x:auto;overscroll-behavior-inline:contain;margin-top:var(--s4)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1,"zero" 1;min-width:640px}
+/* ≤767px 表格改为「标签在上、值在下」的堆叠块（上游 responsive-table 同款），
+   IM 内置浏览器里不需要横向滑动就能看全六列 */
+@media(max-width:767px){
+  table{min-width:0}
+  .responsive-table,.responsive-table tbody,.responsive-table tr,.responsive-table td{width:100%;display:block}
+  .responsive-table thead{clip:rect(0 0 0 0);width:1px;height:1px;position:absolute;overflow:hidden}
+  .responsive-table tr{border-bottom:var(--rule-strong);padding-block:var(--s2)}
+  .responsive-table td{border-bottom:0;padding:6px 0;text-align:start}
+  .responsive-table td[data-label]:before{content:attr(data-label);opacity:.7;margin-bottom:2px;
+    font-size:.75rem;font-weight:600;display:block;font-family:var(--font-sans)}
+  .responsive-table td.k{padding-top:10px;font-weight:600}
+  .responsive-table td.up{display:inline-block;width:auto;vertical-align:top;
+    margin-top:6px;padding:6px 12px;font-weight:600}
+  .responsive-table td.up:before{display:inline;margin-right:6px;font-size:.75rem;opacity:.8}
+}
+th{text-align:left;font-size:.9rem;font-weight:600;border-bottom:var(--rule-strong);
+  padding:12px 8px;vertical-align:bottom}
+td{border-bottom:var(--rule);padding:11px 8px;vertical-align:top;font-size:.94rem}
+.num{text-align:right;font-family:var(--font-mono);font-size:.9rem;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"zero" 1}
+.dim{opacity:.7}
+.up{font-weight:600;background:var(--mint);padding:1px 6px;display:inline-block}
+
+.note{border:var(--rule-strong);background:var(--paper);padding:var(--s4);margin-top:var(--s4)}
+.note h4{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.02em;
+  margin-bottom:var(--s2);font-weight:600}
+.note p{margin-bottom:10px;max-width:66ch;line-height:1.62}
+.note p:last-child{margin-bottom:0}
+code{font-family:var(--font-mono);font-size:.86em;overflow-wrap:anywhere}
+pre code{font-size:inherit}
+pre{background:var(--ink);color:var(--paper);padding:var(--s4);overflow-x:auto;
+  border:1px solid var(--ink);margin-top:var(--s4);font-family:var(--font-mono);
+  font-size:.85rem;line-height:1.6}
+pre code{background:none;border:0;padding:0;color:inherit}
+.tag{display:inline-block;padding:1px 6px;font-weight:600;font-size:.78rem;line-height:1.5}
+.tag-green{background:var(--green)}.tag-blue{background:var(--blue);color:var(--paper)}
+.tag-amber{background:var(--amber)}
+
+.t-paper{color:var(--paper)}.t-sodium{color:var(--sodium)}.t-ink{color:var(--ink)}
+.fw-600{font-weight:600}.dim-75{opacity:.75}
+.footer-pixel{width:100%;height:auto;display:block}
+.footer-staircase{display:block;width:100%;height:8px;margin-top:var(--s7)}
+.footer-staircase rect{shape-rendering:crispEdges}
+.footer-cols{margin-top:var(--s6);row-gap:var(--s5)}
+.footer-block{grid-column:1/-1}
+@media(min-width:768px){.footer-block{grid-column:span 4}}
+@media(min-width:1024px){.footer-block{grid-column:span 3}}
+.footer-block-head{margin-bottom:var(--s2)}
+.footer-nav-list{display:flex;flex-direction:column;gap:4px}
+.footer-nav-list a{border-bottom:1px solid transparent}
+.footer-nav-list a:hover{border-bottom-color:currentColor}
+/* IM 内置浏览器以触控为主：放大页脚链接的命中区，同时放宽 logo 链接 */
+@media(max-width:767px){.footer-nav-list a{padding-block:10px}.logo-link{min-height:44px}}
+.footer-bottom{margin-top:var(--s7);padding-bottom:var(--s5);row-gap:var(--s3);align-items:end}
+.footer-honesty,.footer-ver{grid-column:1/-1}
+@media(min-width:1024px){.footer-honesty{grid-column:1/9}.footer-ver{text-align:right;grid-column:10/13}}
+
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;
+  animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .btn-primary:before,.main-nav a:after{transition:none!important}}
+@media print{body{background:#fff}section{break-inside:avoid}}
+</style></head><body data-surface="sodium">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header" data-surface="sodium">
+  <div class="grid header-grid">
+    <a class="logo-link" href="#main" aria-label="SMem 独立评测首页"><svg class="logo-pixel" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="5" y="0" width="5" height="4" data-gx="1" data-gy="0"/><rect x="10" y="0" width="5" height="4" data-gx="2" data-gy="0"/><rect x="15" y="0" width="5" height="4" data-gx="3" data-gy="0"/><rect x="20" y="0" width="5" height="4" data-gx="4" data-gy="0"/><rect x="25" y="0" width="5" height="4" data-gx="5" data-gy="0"/><rect x="0" y="4" width="5" height="4" data-gx="0" data-gy="1"/><rect x="30" y="4" width="5" height="4" data-gx="6" data-gy="1"/><rect x="0" y="8" width="5" height="4" data-gx="0" data-gy="2"/><rect x="0" y="12" width="5" height="4" data-gx="0" data-gy="3"/><rect x="5" y="16" width="5" height="4" data-gx="1" data-gy="4"/><rect x="10" y="16" width="5" height="4" data-gx="2" data-gy="4"/><rect x="15" y="16" width="5" height="4" data-gx="3" data-gy="4"/><rect x="20" y="16" width="5" height="4" data-gx="4" data-gy="4"/><rect x="25" y="16" width="5" height="4" data-gx="5" data-gy="4"/><rect x="30" y="20" width="5" height="4" data-gx="6" data-gy="5"/><rect x="30" y="24" width="5" height="4" data-gx="6" data-gy="6"/><rect x="0" y="28" width="5" height="4" data-gx="0" data-gy="7"/><rect x="30" y="28" width="5" height="4" data-gx="6" data-gy="7"/><rect x="5" y="32" width="5" height="4" data-gx="1" data-gy="8"/><rect x="10" y="32" width="5" height="4" data-gx="2" data-gy="8"/><rect x="15" y="32" width="5" height="4" data-gx="3" data-gy="8"/><rect x="20" y="32" width="5" height="4" data-gx="4" data-gy="8"/><rect x="25" y="32" width="5" height="4" data-gx="5" data-gy="8"/><rect x="40" y="0" width="5" height="4" data-gx="8" data-gy="0"/><rect x="70" y="0" width="5" height="4" data-gx="14" data-gy="0"/><rect x="40" y="4" width="5" height="4" data-gx="8" data-gy="1"/><rect x="45" y="4" width="5" height="4" data-gx="9" data-gy="1"/><rect x="65" y="4" width="5" height="4" data-gx="13" data-gy="1"/><rect x="70" y="4" width="5" height="4" data-gx="14" data-gy="1"/><rect x="40" y="8" width="5" height="4" data-gx="8" data-gy="2"/><rect x="50" y="8" width="5" height="4" data-gx="10" data-gy="2"/><rect x="60" y="8" width="5" height="4" data-gx="12" data-gy="2"/><rect x="70" y="8" width="5" height="4" data-gx="14" data-gy="2"/><rect x="40" y="12" width="5" height="4" data-gx="8" data-gy="3"/><rect x="55" y="12" width="5" height="4" data-gx="11" data-gy="3"/><rect x="70" y="12" width="5" height="4" data-gx="14" data-gy="3"/><rect x="40" y="16" width="5" height="4" data-gx="8" data-gy="4"/><rect x="70" y="16" width="5" height="4" data-gx="14" data-gy="4"/><rect x="40" y="20" width="5" height="4" data-gx="8" data-gy="5"/><rect x="70" y="20" width="5" height="4" data-gx="14" data-gy="5"/><rect x="40" y="24" width="5" height="4" data-gx="8" data-gy="6"/><rect x="70" y="24" width="5" height="4" data-gx="14" data-gy="6"/><rect x="40" y="28" width="5" height="4" data-gx="8" data-gy="7"/><rect x="70" y="28" width="5" height="4" data-gx="14" data-gy="7"/><rect x="40" y="32" width="5" height="4" data-gx="8" data-gy="8"/><rect x="70" y="32" width="5" height="4" data-gx="14" data-gy="8"/><rect x="80" y="0" width="5" height="4" data-gx="16" data-gy="0"/><rect x="85" y="0" width="5" height="4" data-gx="17" data-gy="0"/><rect x="90" y="0" width="5" height="4" data-gx="18" data-gy="0"/><rect x="95" y="0" width="5" height="4" data-gx="19" data-gy="0"/><rect x="100" y="0" width="5" height="4" data-gx="20" data-gy="0"/><rect x="105" y="0" width="5" height="4" data-gx="21" data-gy="0"/><rect x="110" y="0" width="5" height="4" data-gx="22" data-gy="0"/><rect x="80" y="4" width="5" height="4" data-gx="16" data-gy="1"/><rect x="80" y="8" width="5" height="4" data-gx="16" data-gy="2"/><rect x="80" y="12" width="5" height="4" data-gx="16" data-gy="3"/><rect x="80" y="16" width="5" height="4" data-gx="16" data-gy="4"/><rect x="85" y="16" width="5" height="4" data-gx="17" data-gy="4"/><rect x="90" y="16" width="5" height="4" data-gx="18" data-gy="4"/><rect x="95" y="16" width="5" height="4" data-gx="19" data-gy="4"/><rect x="100" y="16" width="5" height="4" data-gx="20" data-gy="4"/><rect x="105" y="16" width="5" height="4" data-gx="21" data-gy="4"/><rect x="80" y="20" width="5" height="4" data-gx="16" data-gy="5"/><rect x="80" y="24" width="5" height="4" data-gx="16" data-gy="6"/><rect x="80" y="28" width="5" height="4" data-gx="16" data-gy="7"/><rect x="80" y="32" width="5" height="4" data-gx="16" data-gy="8"/><rect x="85" y="32" width="5" height="4" data-gx="17" data-gy="8"/><rect x="90" y="32" width="5" height="4" data-gx="18" data-gy="8"/><rect x="95" y="32" width="5" height="4" data-gx="19" data-gy="8"/><rect x="100" y="32" width="5" height="4" data-gx="20" data-gy="8"/><rect x="105" y="32" width="5" height="4" data-gx="21" data-gy="8"/><rect x="110" y="32" width="5" height="4" data-gx="22" data-gy="8"/><rect x="120" y="0" width="5" height="4" data-gx="24" data-gy="0"/><rect x="150" y="0" width="5" height="4" data-gx="30" data-gy="0"/><rect x="120" y="4" width="5" height="4" data-gx="24" data-gy="1"/><rect x="125" y="4" width="5" height="4" data-gx="25" data-gy="1"/><rect x="145" y="4" width="5" height="4" data-gx="29" data-gy="1"/><rect x="150" y="4" width="5" height="4" data-gx="30" data-gy="1"/><rect x="120" y="8" width="5" height="4" data-gx="24" data-gy="2"/><rect x="130" y="8" width="5" height="4" data-gx="26" data-gy="2"/><rect x="140" y="8" width="5" height="4" data-gx="28" data-gy="2"/><rect x="150" y="8" width="5" height="4" data-gx="30" data-gy="2"/><rect x="120" y="12" width="5" height="4" data-gx="24" data-gy="3"/><rect x="135" y="12" width="5" height="4" data-gx="27" data-gy="3"/><rect x="150" y="12" width="5" height="4" data-gx="30" data-gy="3"/><rect x="120" y="16" width="5" height="4" data-gx="24" data-gy="4"/><rect x="150" y="16" width="5" height="4" data-gx="30" data-gy="4"/><rect x="120" y="20" width="5" height="4" data-gx="24" data-gy="5"/><rect x="150" y="20" width="5" height="4" data-gx="30" data-gy="5"/><rect x="120" y="24" width="5" height="4" data-gx="24" data-gy="6"/><rect x="150" y="24" width="5" height="4" data-gx="30" data-gy="6"/><rect x="120" y="28" width="5" height="4" data-gx="24" data-gy="7"/><rect x="150" y="28" width="5" height="4" data-gx="30" data-gy="7"/><rect x="120" y="32" width="5" height="4" data-gx="24" data-gy="8"/><rect x="150" y="32" width="5" height="4" data-gx="30" data-gy="8"/></svg></a>
+    <nav class="main-nav t-micro" aria-label="报告导航">
+      <a href="#s01">(结论)</a><a href="#s03">(怎么测的)</a><a href="#s04">(结果)</a>
+      <a href="#s05">(功劳归属)</a><a href="#s08">(复现)</a>
+    </nav>
+    <div class="header-actions t-small">
+      <a class="btn-outline" href="https://github.com/evepupil/SMem/pull/1">PR #1</a>
+      <a class="btn-primary" href="#s08"><span>复现实验</span></a>
+      <div class="menu-btn-wrap">
+        <button type="button" class="menu-btn t-micro" id="menu-open-btn"
+                aria-expanded="false" aria-controls="menu">(菜单)</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menu" role="dialog" aria-modal="true" aria-label="导航菜单">
+  <div class="menu-overlay-top grid">
+    <span class="col-1-3 t-micro">(菜单)</span>
+    <div class="menu-btn-wrap">
+      <button type="button" class="menu-btn t-micro" id="menu-close-btn">(关闭)</button>
+    </div>
+  </div>
+  <nav class="menu-overlay-links" aria-label="移动端导航">
+    <a href="#s01">结论</a><a href="#s03">怎么测的</a><a href="#s04">结果</a>
+    <a href="#s05">功劳归属</a><a href="#s08">复现</a>
+  </nav>
+  <div class="menu-overlay-actions t-small">
+    <a class="btn-outline" href="https://github.com/evepupil/SMem/pull/1">PR #1</a>
+    <a class="btn-primary" href="https://github.com/evepupil/SMem"><span>evepupil/SMem ↗</span></a>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+<section class="hero-sec" id="hero" data-surface="sodium">
+  <h1 class="visually-hidden">同一个模型，有记忆和没记忆差多少？</h1>
+  <div class="grid" style="padding-inline:0">
+    <div class="hero-top-meta t-lead">
+      <div>Same Model. Different Memory.</div>
+      <div>3 harness / 5 corpus / 4,122 runs</div>
+      <div>第三方独立评测 · 结论对 SMem 不完全有利</div>
+    </div>
+    <div class="hero-top-date t-micro tnum">
+      <a class="repo-link" href="https://github.com/evepupil/SMem" aria-label="前往 GitHub 仓库 evepupil/SMem">
+        evepupil/SMem · v2.0.0 · MIT ↗
+      </a>
+    </div>
+  </div>
+  <figure class="hero-display-wrap">
+    <div><svg class="hero-pixel" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="25" height="4.04" fill="var(--ink)"/><rect x="0" y="4" width="35" height="4.04" fill="var(--ink)"/><rect x="0" y="8" width="10" height="4.04" fill="var(--ink)"/><rect x="5" y="12" width="25" height="4.04" fill="var(--blue)"/><rect x="10" y="16" width="25" height="4.04" fill="var(--ink)"/><rect x="25" y="20" width="10" height="4.04" fill="var(--ink)"/><rect x="0" y="24" width="10" height="4.04" fill="var(--ink)"/><rect x="25" y="24" width="10" height="4.04" fill="var(--ink)"/><rect x="0" y="28" width="35" height="4.04" fill="var(--ink)"/><rect x="5" y="32" width="25" height="4.04" fill="var(--ink)"/><rect x="40" y="0" width="10" height="4.04" fill="var(--ink)"/><rect x="65" y="0" width="10" height="4.04" fill="var(--ink)"/><rect x="40" y="4" width="15" height="4.04" fill="var(--ink)"/><rect x="60" y="4" width="15" height="4.04" fill="var(--ink)"/><rect x="40" y="8" width="35" height="4.04" fill="var(--ink)"/><rect x="40" y="12" width="10" height="4.04" fill="var(--ink)"/><rect x="55" y="12" width="5" height="4.04" fill="var(--ink)"/><rect x="65" y="12" width="10" height="4.04" fill="var(--ink)"/><rect x="40" y="16" width="10" height="4.04" fill="var(--ink)"/><rect x="65" y="16" width="10" height="4.04" fill="var(--ink)"/><rect x="40" y="20" width="10" height="4.04" fill="var(--ink)"/><rect x="65" y="20" width="10" height="4.04" fill="var(--green)"/><rect x="40" y="24" width="10" height="4.04" fill="var(--ink)"/><rect x="65" y="24" width="10" height="4.04" fill="var(--ink)"/><rect x="40" y="28" width="10" height="4.04" fill="var(--pink)"/><rect x="65" y="28" width="10" height="4.04" fill="var(--ink)"/><rect x="40" y="32" width="10" height="4.04" fill="var(--ink)"/><rect x="65" y="32" width="10" height="4.04" fill="var(--ink)"/><rect x="80" y="0" width="35" height="4.04" fill="var(--ink)"/><rect x="80" y="4" width="35" height="4.04" fill="var(--ink)"/><rect x="80" y="8" width="10" height="4.04" fill="var(--ink)"/><rect x="80" y="12" width="30" height="4.04" fill="var(--ink)"/><rect x="80" y="16" width="30" height="4.04" fill="var(--ink)"/><rect x="80" y="20" width="10" height="4.04" fill="var(--ink)"/><rect x="80" y="24" width="10" height="4.04" fill="var(--ink)"/><rect x="80" y="28" width="35" height="4.04" fill="var(--ink)"/><rect x="80" y="32" width="35" height="4.04" fill="var(--ink)"/><rect x="120" y="0" width="10" height="4.04" fill="var(--ink)"/><rect x="145" y="0" width="10" height="4.04" fill="var(--ink)"/><rect x="120" y="4" width="15" height="4.04" fill="var(--ink)"/><rect x="140" y="4" width="15" height="4.04" fill="var(--ink)"/><rect x="120" y="8" width="35" height="4.04" fill="var(--ink)"/><rect x="120" y="12" width="10" height="4.04" fill="var(--ink)"/><rect x="135" y="12" width="5" height="4.04" fill="var(--ink)"/><rect x="145" y="12" width="10" height="4.04" fill="var(--ink)"/><rect x="120" y="16" width="10" height="4.04" fill="var(--lavender)"/><rect x="145" y="16" width="10" height="4.04" fill="var(--ink)"/><rect x="120" y="20" width="10" height="4.04" fill="var(--ink)"/><rect x="145" y="20" width="10" height="4.04" fill="var(--ink)"/><rect x="120" y="24" width="10" height="4.04" fill="var(--ink)"/><rect x="145" y="24" width="10" height="4.04" fill="var(--ink)"/><rect x="120" y="28" width="10" height="4.04" fill="var(--ink)"/><rect x="145" y="28" width="10" height="4.04" fill="var(--ink)"/><rect x="120" y="32" width="10" height="4.04" fill="var(--ink)"/><rect x="145" y="32" width="10" height="4.04" fill="var(--ink)"/></svg></div>
+    <div class="grid hero-sub-row" style="padding-inline:0">
+      <figcaption class="hero-caption t-micro">(被测对象 SMem · 3 harness × 5 语料 · 全部原始记录随包)</figcaption>
+      <div class="cmd-strip">
+        <span class="cmd-inline">$ ./verify.sh&nbsp;&nbsp;# 七步校验，逐字节复现本页</span>
+      </div>
+    </div>
+  </figure>
+  <div class="grid hero-bottom-row" style="padding-inline:0">
+    <div class="hero-cta-col t-small">
+      <a class="btn-primary" href="#s01"><span>看结论</span></a>
+      <a class="btn-outline" href="https://github.com/evepupil/SMem/pull/1">查看 PR #1</a>
+    </div>
+    <div class="hero-split-wrap t-lead">
+      <div class="split-line"><span>把笔记写进仓库，</span><span class="frag-right">agent 少犯错。</span></div>
+      <div class="split-line"><span>用 SMem、AGENTS.md</span><span class="frag-right">还是 grep，</span></div>
+      <div class="split-line"><span>判定完全一致。</span><span class="frag-right">功劳在可读取，不在检索。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" id="stats" data-surface="ink">
+  <div class="grid">
+    <p class="stats-cap t-micro t-paper">(关键数字)</p>
+    <p class="stats-lead t-small t-paper">4,122 次模型运行、6 份统计重算与七步校验全部随包，任何人可以重跑。</p>
+  </div>
+  <div class="grid stats-items">
+    <div class="stat-item"><svg class="stat-pixel" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="4" width="5" height="4.04" fill="var(--sodium)"/><rect x="10" y="8" width="5" height="4.04" fill="var(--sodium)"/><rect x="10" y="12" width="5" height="4.04" fill="var(--sodium)"/><rect x="0" y="16" width="25" height="4.04" fill="var(--sodium)"/><rect x="10" y="20" width="5" height="4.04" fill="var(--sodium)"/><rect x="10" y="24" width="5" height="4.04" fill="var(--sodium)"/><rect x="10" y="28" width="5" height="4.04" fill="var(--sodium)"/><rect x="45" y="0" width="10" height="4.04" fill="var(--sodium)"/><rect x="40" y="4" width="15" height="4.04" fill="var(--sodium)"/><rect x="35" y="8" width="20" height="4.04" fill="var(--sodium)"/><rect x="45" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="45" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="45" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="45" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="30" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="30" y="32" width="35" height="4.04" fill="var(--sodium)"/><rect x="80" y="0" width="20" height="4.04" fill="var(--sodium)"/><rect x="75" y="4" width="30" height="4.04" fill="var(--sodium)"/><rect x="70" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="70" y="12" width="30" height="4.04" fill="var(--sodium)"/><rect x="70" y="16" width="35" height="4.04" fill="var(--sodium)"/><rect x="70" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="95" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="70" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="95" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="70" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="75" y="32" width="25" height="4.04" fill="var(--sodium)"/><rect x="110" y="28" width="5" height="4.04" fill="var(--sodium)"/><rect x="110" y="32" width="5" height="4.04" fill="var(--sodium)"/><rect x="120" y="0" width="35" height="4.04" fill="var(--sodium)"/><rect x="120" y="4" width="35" height="4.04" fill="var(--sodium)"/><rect x="145" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="140" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="135" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="130" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="130" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="130" y="28" width="10" height="4.04" fill="var(--sodium)"/><rect x="130" y="32" width="10" height="4.04" fill="var(--sodium)"/></svg><p class="t-small t-sodium stat-label fw-600">真实文档轮提升（pp）</p><p class="t-micro t-paper dim-75">82.5% → 99.2%，n=41 × 6 轮</p></div>
+    <div class="stat-item"><svg class="stat-pixel" viewBox="0 0 40 36" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="25" height="4.04" fill="var(--sodium)"/><rect x="0" y="4" width="35" height="4.04" fill="var(--sodium)"/><rect x="0" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="25" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="20" y="12" width="15" height="4.04" fill="var(--sodium)"/><rect x="0" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="15" y="16" width="5" height="4.04" fill="var(--sodium)"/><rect x="25" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="20" width="15" height="4.04" fill="var(--sodium)"/><rect x="25" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="25" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="5" y="32" width="25" height="4.04" fill="var(--sodium)"/></svg><p class="t-small t-sodium stat-label fw-600">与 grep 的不一致对</p><p class="t-micro t-paper dim-75">41 题判定完全一致</p></div>
+    <div class="stat-item"><svg class="stat-pixel" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true"><rect x="20" y="0" width="10" height="4.04" fill="var(--sodium)"/><rect x="15" y="4" width="15" height="4.04" fill="var(--sodium)"/><rect x="10" y="8" width="20" height="4.04" fill="var(--sodium)"/><rect x="5" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="20" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="20" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="20" width="35" height="4.04" fill="var(--sodium)"/><rect x="0" y="24" width="35" height="4.04" fill="var(--sodium)"/><rect x="20" y="28" width="10" height="4.04" fill="var(--sodium)"/><rect x="20" y="32" width="10" height="4.04" fill="var(--sodium)"/><rect x="55" y="0" width="10" height="4.04" fill="var(--sodium)"/><rect x="50" y="4" width="15" height="4.04" fill="var(--sodium)"/><rect x="45" y="8" width="20" height="4.04" fill="var(--sodium)"/><rect x="55" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="55" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="55" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="55" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="40" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="40" y="32" width="35" height="4.04" fill="var(--sodium)"/><rect x="85" y="0" width="25" height="4.04" fill="var(--sodium)"/><rect x="80" y="4" width="35" height="4.04" fill="var(--sodium)"/><rect x="80" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="105" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="100" y="12" width="15" height="4.04" fill="var(--sodium)"/><rect x="90" y="16" width="20" height="4.04" fill="var(--sodium)"/><rect x="85" y="20" width="15" height="4.04" fill="var(--sodium)"/><rect x="80" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="80" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="80" y="32" width="35" height="4.04" fill="var(--sodium)"/><rect x="125" y="0" width="25" height="4.04" fill="var(--sodium)"/><rect x="120" y="4" width="35" height="4.04" fill="var(--sodium)"/><rect x="120" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="145" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="140" y="12" width="15" height="4.04" fill="var(--sodium)"/><rect x="130" y="16" width="20" height="4.04" fill="var(--sodium)"/><rect x="125" y="20" width="15" height="4.04" fill="var(--sodium)"/><rect x="120" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="120" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="120" y="32" width="35" height="4.04" fill="var(--sodium)"/></svg><p class="t-small t-sodium stat-label fw-600">次模型运行</p><p class="t-micro t-paper dim-75">原始记录随包</p></div>
+    <div class="stat-item"><svg class="stat-pixel" viewBox="0 0 40 36" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="25" height="4.04" fill="var(--sodium)"/><rect x="0" y="4" width="35" height="4.04" fill="var(--sodium)"/><rect x="25" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="10" y="12" width="20" height="4.04" fill="var(--sodium)"/><rect x="10" y="16" width="20" height="4.04" fill="var(--sodium)"/><rect x="25" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="25" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="5" y="32" width="25" height="4.04" fill="var(--sodium)"/></svg><p class="t-small t-sodium stat-label fw-600">个 harness</p><p class="t-micro t-paper dim-75">Claude Code / codex / dsh</p></div>
+    <div class="stat-item"><svg class="stat-pixel" viewBox="0 0 40 36" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="35" height="4.04" fill="var(--sodium)"/><rect x="0" y="4" width="35" height="4.04" fill="var(--sodium)"/><rect x="0" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="12" width="30" height="4.04" fill="var(--sodium)"/><rect x="0" y="16" width="35" height="4.04" fill="var(--sodium)"/><rect x="25" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="25" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="5" y="32" width="25" height="4.04" fill="var(--sodium)"/></svg><p class="t-small t-sodium stat-label fw-600">个语料</p><p class="t-micro t-paper dim-75">合成 / 真实文档 / 放大</p></div>
+  </div>
+</section>
+
+<section class="sec" id="s01" data-surface="sodium">
+  <div class="grid sec-head">
+    <p class="idx t-micro">(01) 结论先行</p>
+    <h2 class="t-h2">一句话：有用，但功劳不在检索。</h2>
+  </div>
+  <div class="grid about-paras">
+    <p class="about-para-1 t-body">真实文档轮，读到团队约定的 agent 正确率从 <b>82.5% 升到 99.2%</b>（+16.7 pp，41 题 × 6 轮，逐题配对 p=0.016 到 p&lt;0.001）。dsh 上 +26.8 pp；codex 上无记忆臂只有 48.8%。</p>
+    <p class="about-para-2 t-body">但把同样的笔记写进 <code>AGENTS.md</code>，或干脆让模型用 <code>grep</code> 搜原文，判定与 SMem <b>完全一致</b>——41 道题、多个 harness，不一致对 0。优势在形态：记忆在仓库外、可跨仓库共享、不污染版本库。</p>
+  </div>
+  <div class="grid pain-list t-small">
+    <div class="pain-row"><div><b>有用</b></div><div>幅度不小，多个 harness 方向一致。</div><div>82.5% → 99.2%</div></div>
+    <div class="pain-row"><div><b>但</b></div><div>smem / AGENTS.md / grep 判定零不一致。</div><div>测不出检索优势</div></div>
+    <div class="pain-row"><div><b>形态</b></div><div>仓库外、跨仓库共享、不污染版本库。</div><div>这才是可辩护的价值</div></div>
+  </div>
+</section>
+
+<section class="sec" id="s02" data-surface="paper">
+  <div class="grid sec-head">
+    <p class="idx t-micro">(02) 被测对象</p>
+    <h2 class="t-h2">一个二进制，一份 Markdown。</h2>
+  </div>
+  <div class="grid">
+    <dl class="obj sec-body col-5-12">
+      <div class="obj-row"><dt>仓库</dt><dd><a href="https://github.com/evepupil/SMem">github.com/evepupil/SMem</a> · <a href="https://smem.chaosyn.com">官网</a></dd></div>
+      <div class="obj-row"><dt>版本</dt><dd>v2.0.0</dd></div>
+      <div class="obj-row"><dt>定位</dt><dd>通用 AI 编程 Agent 统一记忆底座</dd></div>
+      <div class="obj-row"><dt>形态</dt><dd>单一静态 Go 二进制，纯标准库零依赖；无数据库、无向量库、无常驻进程</dd></div>
+      <div class="obj-row"><dt>记忆</dt><dd><code>MEMORY.md</code> 入口索引 + 主题 Markdown，人工可编辑，<code>git pull</code> 后立即互见</dd></div>
+      <div class="obj-row"><dt>接入</dt><dd>MCP Server / 生命周期 Hooks / <code>AGENTS.md</code> 与 <code>SKILL.md</code> / CLI</dd></div>
+      <div class="obj-row"><dt>许可</dt><dd>MIT</dd></div>
+    </dl>
+  </div>
+  <div class="grid"><p class="sec-body col-5-12 t-small dim" style="margin-top:var(--s4)">本评测只用了最低通路：挂二进制、挂记忆库、一次 <code>mem read</code>。未启用 MCP、Hook、Skill——测的是下限，不是全部接入方式的上限。</p></div>
+</section>
+
+<section class="sec" id="s03" data-surface="sodium">
+  <div class="grid sec-head">
+    <p class="idx t-micro">(03) 怎么测的</p>
+    <h2 class="t-h2">提示词逐字节相同，只差一句指向。</h2>
+  </div>
+  <div class="grid"><div class="sec-body">
+    <div class="tw"><table class="responsive-table">
+      <thead><tr><th scope="col">项</th><th scope="col">设置</th></tr></thead>
+      <tbody>
+      <tr><td class="k">容器</td><td><code>smem-eval:1.0</code>（node:22-bookworm-slim），非特权用户，每臂一容器、独立 <code>--tmpfs /tmp</code></td></tr>
+      <tr><td class="k">Harness</td><td>Claude Code 2.1.331 / codex-cli 0.172.0 / dsh，模型统一 <code>deepseek-v4.1-flash</code></td></tr>
+      <tr><td class="k">条件</td><td><code>smem</code> / <code>agents</code>（指令文件）/ <code>grep</code>（纯搜索）/ <code>none</code></td></tr>
+      <tr><td class="k">题目</td><td>合成 16 类共 150 题；真实文档 42 题（7 仓库、144 篇，答案藏在无关段落）</td></tr>
+      <tr><td class="k">判分</td><td>确定性字符串匹配：期望 token 全出现、作答不超期望长度 +6、极性检查；<b>无 LLM 裁判</b>；超时按答错（ITT）</td></tr>
+      <tr><td class="k">统计</td><td>Wilson 区间、精确 McNemar；多轮按 ≥2/3 或 ≥4/6 合并判定后再检验</td></tr>
+      </tbody>
+    </table></div>
+  </div></div>
+</section>
+
+
+<section class="sec" id="s04" data-surface="paper">
+  <div class="grid sec-head">
+    <p class="idx t-micro">(04) 结果</p>
+    <h2 class="t-h2">方向不变，幅度随语料变化。</h2>
+  </div>
+  <div class="grid"><div class="sec-body col-5-12">
+    <p class="t-small dim">主表：合成语料、3 个 harness、正式口径 n=147。CI 与全量口径见 <code>stats.json</code>。</p>
+    <div class="tw"><table class="responsive-table">
+      <thead><tr><th scope="col">Harness</th><th scope="col" class="num">无记忆</th><th scope="col" class="num">AGENTS.md</th><th scope="col" class="num">SMem</th><th scope="col" class="num">配对（smem / none）</th><th scope="col" class="num">提升</th></tr></thead>
+      <tbody><tr><td data-label="Harness">Claude Code</td><td class="num" data-label="无记忆">11.6%</td><td class="num" data-label="AGENTS.md">99.3%</td><td class="num" data-label="SMem">93.2%</td><td class="num" data-label="配对（smem / none）">121/0</td><td class="num up" data-label="提升">+81.6</td></tr><tr><td data-label="Harness">Codex CLI</td><td class="num" data-label="无记忆">10.9%</td><td class="num" data-label="AGENTS.md">100.0%</td><td class="num" data-label="SMem">98.0%</td><td class="num" data-label="配对（smem / none）">130/1</td><td class="num up" data-label="提升">+87.1</td></tr><tr><td data-label="Harness">DSH</td><td class="num" data-label="无记忆">11.6%</td><td class="num" data-label="AGENTS.md">100.0%</td><td class="num" data-label="SMem">97.3%</td><td class="num" data-label="配对（smem / none）">127/0</td><td class="num up" data-label="提升">+85.7</td></tr></tbody>
+    </table></div>
+    <p class="t-small dim" style="margin-top:var(--s5)">换成真实文档、换 harness、放大语料：</p>
+    <div class="tw"><table class="responsive-table">
+      <thead><tr><th scope="col">轮次</th><th scope="col">语料</th><th scope="col" class="num">无记忆</th><th scope="col" class="num">SMem</th><th scope="col" class="num">AGENTS.md</th><th scope="col" class="num">配置</th></tr></thead>
+      <tbody><tr><td data-label="轮次">合成笔记</td><td class="dim" data-label="语料">370 篇反写笔记</td><td class="num" data-label="无记忆">11.6%</td><td class="num" data-label="SMem">93.2%</td><td class="num dim" data-label="AGENTS.md">—</td><td class="num dim" data-label="配置">3 harness × 150 题</td></tr><tr><td data-label="轮次">真实文档</td><td class="dim" data-label="语料">144 篇 / 7 仓库</td><td class="num" data-label="无记忆">82.5%</td><td class="num" data-label="SMem">99.2%</td><td class="num" data-label="AGENTS.md">100.0%</td><td class="num dim" data-label="配置">4 臂 × 6 轮</td></tr><tr><td data-label="轮次">真实文档 · dsh</td><td class="dim" data-label="语料">同上语料</td><td class="num" data-label="无记忆">72.4%</td><td class="num" data-label="SMem">99.2%</td><td class="num" data-label="AGENTS.md">99.2%</td><td class="num dim" data-label="配置">3 臂 × 3 轮</td></tr><tr><td data-label="轮次">真实文档 · codex</td><td class="dim" data-label="语料">同上语料</td><td class="num" data-label="无记忆">48.8%</td><td class="num" data-label="SMem">98.4%</td><td class="num" data-label="AGENTS.md">100.0%</td><td class="num dim" data-label="配置">3 臂 × 3 轮</td></tr><tr><td data-label="轮次">1271 篇打散</td><td class="dim" data-label="语料">5.6 MB</td><td class="num" data-label="无记忆">82.1%</td><td class="num" data-label="SMem">100.0%</td><td class="num" data-label="AGENTS.md">100.0%</td><td class="num dim" data-label="配置">5 臂 × 3 轮</td></tr><tr><td data-label="轮次">1271 篇顺序</td><td class="dim" data-label="语料">5.6 MB</td><td class="num" data-label="无记忆">85.4%</td><td class="num" data-label="SMem">100.0%</td><td class="num" data-label="AGENTS.md">100.0%</td><td class="num dim" data-label="配置">3 臂 × 3 轮</td></tr></tbody>
+    </table></div>
+  </div></div>
+</section>
+
+<section class="sec" id="s05" data-surface="sodium">
+  <div class="grid sec-head">
+    <p class="idx t-micro">(05) 功劳归属</p>
+    <h2 class="t-h2">为什么说功劳不在检索。</h2>
+  </div>
+  <div class="grid"><div class="sec-body note col-5-12">
+    <h4>(对照实验)</h4>
+    <p class="t-body">真实文档轮加了第四个臂：<code>grep</code>。同样一份语料，不给记忆 CLI，只允许 <code>grep -r</code>。</p>
+    <p class="t-body">结果：<code>smem</code> 99.2%、<code>grep</code> 99.6%、<code>agents</code> 100.0%。<b>两两之间的不一致对都是 0</b>——41 道题、六轮下来判定完全一致。而且 <code>grep</code> 更省：中位 76k token 对 SMem 的 101k，p90 139k 对 301k。</p>
+    <p class="t-body">换个 harness 结果一样（dsh、codex 上 <code>smem</code> vs <code>agents</code> 都是 0 对不一致）。<b>「打平」的准确含义是「这个语料测不出差别」，不是「两者一样好」</b>——见 <code>code/power.py</code>：不一致对为 0 时，题目再多也检不出差异。</p>
+  </div></div>
+</section>
+
+<section class="sub-sec" id="s06" data-surface="sodium">
+  <div class="grid sec-head">
+    <p class="idx t-micro">(06) 机制实验</p>
+    <h2 class="t-h2">两个让数字动摇的陷阱。</h2>
+  </div>
+  <div class="grid">
+    <div class="col-1-4 t-body"><b>codex 的 32 KiB 截断</b></div>
+    <div class="col-5-12 t-body">codex 默认把项目指令截断在 32 KiB，而这批 <code>AGENTS.md</code> 有 107–301 KB。用 307 KB、末行埋标记的探针确认是截断，不是模型能力问题。放开 <code>project_doc_max_bytes</code> 重跑，<code>AGENTS.md</code> 从 89.4% 变成 100.0%，差距消失。</div>
+    <div class="col-1-4 t-body" style="margin-top:var(--s6)"><b>搜索瓶颈不是速度</b></div>
+    <div class="col-5-12 t-body" style="margin-top:var(--s6)">把语料复制 1/10/50 倍：77,800 篇、281.4 MB 时 <code>grep</code> 扫描只要 1.70 秒。炸掉的是交给模型的量：0.3 → 3.1 → 15.4 MB 线性增长。</div>
+  </div>
+  <div class="grid"><div class="sec-body col-5-12">
+    <div class="tw"><table class="responsive-table">
+      <thead><tr><th scope="col" class="num">倍数</th><th scope="col" class="num">文档数</th><th scope="col" class="num">语料</th><th scope="col" class="num">grep 扫描</th><th scope="col" class="num">命中字节</th><th scope="col" class="num">索引查询</th></tr></thead>
+      <tbody><tr><td class="num" data-label="倍数">1x</td><td class="num" data-label="文档数">1,556</td><td class="num" data-label="语料">5.6 MB</td><td class="num" data-label="grep 扫描">0.04 s</td><td class="num" data-label="命中字节">0.3 MB</td><td class="num" data-label="索引查询">0.00 s</td></tr><tr><td class="num" data-label="倍数">10x</td><td class="num" data-label="文档数">15,560</td><td class="num" data-label="语料">56.3 MB</td><td class="num" data-label="grep 扫描">0.36 s</td><td class="num" data-label="命中字节">3.1 MB</td><td class="num" data-label="索引查询">0.00 s</td></tr><tr><td class="num" data-label="倍数">50x</td><td class="num" data-label="文档数">77,800</td><td class="num" data-label="语料">281.4 MB</td><td class="num" data-label="grep 扫描">1.70 s</td><td class="num" data-label="命中字节">15.4 MB</td><td class="num" data-label="索引查询">0.00 s</td></tr></tbody>
+    </table></div>
+    <p class="t-small dim" style="margin-top:var(--s3)">这是机制外推，不是十万级端到端实测。</p>
+  </div></div>
+</section>
+
+
+<section class="sec" id="s07" data-surface="ink">
+  <div class="grid sec-head">
+    <p class="idx t-micro">(07) 局限</p>
+    <h2 class="t-h2 t-paper">这份报告没有证明什么。</h2>
+  </div>
+  <div class="grid data-grid three t-small">
+    <div><p class="t-sodium fw-600">(只测读，没测写)</p><p style="margin-top:8px">Hook 自动捕获、记忆累积、去重、跨会话持久化一律未验证；全部是单轮问答。</p></div>
+    <div><p class="t-sodium fw-600">(规模只到 5.6 MB)</p><p style="margin-top:8px">再往上只有机制测量。而这恰恰最可能是索引真正发挥作用的区间。</p></div>
+    <div><p class="t-sodium fw-600">(单一模型)</p><p style="margin-top:8px">只跑 <code>deepseek-v4.1-flash</code>，不构成跨模型结论。</p></div>
+    <div><p class="t-sodium fw-600">(题量有限)</p><p style="margin-top:8px">真实文档轮 41 道有效题，只能检出两位数百分点的差异。</p></div>
+    <div><p class="t-sodium fw-600">(未设等效界值)</p><p style="margin-top:8px">所以只说「测不出差别」，不说「等效」。</p></div>
+  </div>
+</section>
+
+<section class="sec" id="s08" data-surface="sodium">
+  <div class="grid sec-head">
+    <p class="idx t-micro">(08) 复现</p>
+    <h2 class="t-h2">一条命令，七步校验。</h2>
+  </div>
+  <div class="grid"><div class="sec-body col-5-12">
+    <pre><code>docker build -f docker/Dockerfile -t smem-eval:1.0 .
+python3 code/analyze_real2.py --data data/real2
+./verify.sh</code></pre>
+    <p class="t-small dim" style="margin-top:var(--s4)">全部原始记录、判分器、容器与语料随包。详细过程见 <a href="docs/experiments.md">docs/experiments.md</a>、<a href="docs/limitations.md">docs/limitations.md</a>、<a href="docs/reproduce.md">docs/reproduce.md</a>。许可证：代码 MIT（<a href="LICENSE">LICENSE</a>），文档与数据 CC BY 4.0（<a href="LICENSE-DOCS">LICENSE-DOCS</a>），第三方语料见 <a href="NOTICE">NOTICE</a>。</p>
+  </div></div>
+</section>
+</main>
+
+<footer class="site-footer" data-surface="ink" role="contentinfo">
+  <div class="grid"><div class="col-full" aria-hidden="true"><svg class="footer-pixel" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="25" height="4.04" fill="var(--sodium)"/><rect x="0" y="4" width="35" height="4.04" fill="var(--sodium)"/><rect x="0" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="5" y="12" width="25" height="4.04" fill="var(--sodium)"/><rect x="10" y="16" width="25" height="4.04" fill="var(--sodium)"/><rect x="25" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="25" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="0" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="5" y="32" width="25" height="4.04" fill="var(--sodium)"/><rect x="40" y="0" width="10" height="4.04" fill="var(--sodium)"/><rect x="65" y="0" width="10" height="4.04" fill="var(--sodium)"/><rect x="40" y="4" width="15" height="4.04" fill="var(--sodium)"/><rect x="60" y="4" width="15" height="4.04" fill="var(--sodium)"/><rect x="40" y="8" width="35" height="4.04" fill="var(--sodium)"/><rect x="40" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="55" y="12" width="5" height="4.04" fill="var(--sodium)"/><rect x="65" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="40" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="65" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="40" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="65" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="40" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="65" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="40" y="28" width="10" height="4.04" fill="var(--sodium)"/><rect x="65" y="28" width="10" height="4.04" fill="var(--sodium)"/><rect x="40" y="32" width="10" height="4.04" fill="var(--sodium)"/><rect x="65" y="32" width="10" height="4.04" fill="var(--sodium)"/><rect x="80" y="0" width="35" height="4.04" fill="var(--sodium)"/><rect x="80" y="4" width="35" height="4.04" fill="var(--sodium)"/><rect x="80" y="8" width="10" height="4.04" fill="var(--sodium)"/><rect x="80" y="12" width="30" height="4.04" fill="var(--sodium)"/><rect x="80" y="16" width="30" height="4.04" fill="var(--sodium)"/><rect x="80" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="80" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="80" y="28" width="35" height="4.04" fill="var(--sodium)"/><rect x="80" y="32" width="35" height="4.04" fill="var(--sodium)"/><rect x="120" y="0" width="10" height="4.04" fill="var(--sodium)"/><rect x="145" y="0" width="10" height="4.04" fill="var(--sodium)"/><rect x="120" y="4" width="15" height="4.04" fill="var(--sodium)"/><rect x="140" y="4" width="15" height="4.04" fill="var(--sodium)"/><rect x="120" y="8" width="35" height="4.04" fill="var(--sodium)"/><rect x="120" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="135" y="12" width="5" height="4.04" fill="var(--sodium)"/><rect x="145" y="12" width="10" height="4.04" fill="var(--sodium)"/><rect x="120" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="145" y="16" width="10" height="4.04" fill="var(--sodium)"/><rect x="120" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="145" y="20" width="10" height="4.04" fill="var(--sodium)"/><rect x="120" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="145" y="24" width="10" height="4.04" fill="var(--sodium)"/><rect x="120" y="28" width="10" height="4.04" fill="var(--sodium)"/><rect x="145" y="28" width="10" height="4.04" fill="var(--sodium)"/><rect x="120" y="32" width="10" height="4.04" fill="var(--sodium)"/><rect x="145" y="32" width="10" height="4.04" fill="var(--sodium)"/></svg></div></div>
+  <div class="grid footer-cols t-small">
+    <div class="footer-block"><p class="footer-block-head t-sodium t-micro">(报告)</p>
+      <nav class="footer-nav-list">
+        <a href="#s01">结论</a><a href="#s02">被测对象</a><a href="#s03">怎么测的</a><a href="#s04">结果</a>
+        <a href="#s05">功劳归属</a><a href="#s06">机制实验</a><a href="#s07">局限</a><a href="#s08">复现</a>
+      </nav></div>
+    <div class="footer-block"><p class="footer-block-head t-sodium t-micro">(被测项目)</p>
+      <nav class="footer-nav-list">
+        <a href="https://github.com/evepupil/SMem">evepupil/SMem</a><a href="https://smem.chaosyn.com">smem.chaosyn.com</a>
+        <a href="https://github.com/evepupil/SMem/pull/1">PR #1</a>
+      </nav></div>
+    <div class="footer-block"><p class="footer-block-head t-sodium t-micro">(数据与出处)</p>
+      <nav class="footer-nav-list">
+        <a href="stats.json">stats.json</a><a href="data/PROVENANCE.md">data/PROVENANCE.md</a>
+        <a href="docs/experiments.md">docs/experiments.md</a><a href="docs/limitations.md">docs/limitations.md</a>
+      </nav></div>
+    <div class="footer-block"><p class="footer-block-head t-sodium t-micro">(许可)</p>
+      <nav class="footer-nav-list">
+        <a href="LICENSE">代码 MIT</a><a href="LICENSE-DOCS">文档与数据 CC BY 4.0</a><a href="NOTICE">第三方语料 NOTICE</a>
+      </nav></div>
+  </div>
+  <div class="grid footer-bottom t-micro">
+    <p class="footer-honesty">本页由 <code>gen_report.py</code> 从原始记录重算生成。字体走 Google Fonts，取不到时回落系统字体。评测对象与本次评测无关联。</p>
+    <p class="footer-ver t-sodium tnum">4,122 runs · 3 harness · 5 corpus · 2026-12</p>
+  </div>
+  <svg class="footer-staircase" viewBox="0 0 96 1" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="var(--blue)"/><rect x="1" y="0" width="1" height="1" fill="var(--blue)"/><rect x="2" y="0" width="1" height="1" fill="var(--blue)"/><rect x="3" y="0" width="1" height="1" fill="var(--blue)"/><rect x="4" y="0" width="1" height="1" fill="var(--pink)"/><rect x="5" y="0" width="1" height="1" fill="var(--pink)"/><rect x="6" y="0" width="1" height="1" fill="var(--pink)"/><rect x="7" y="0" width="1" height="1" fill="var(--pink)"/><rect x="8" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="9" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="10" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="11" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="12" y="0" width="1" height="1" fill="var(--green)"/><rect x="13" y="0" width="1" height="1" fill="var(--green)"/><rect x="14" y="0" width="1" height="1" fill="var(--green)"/><rect x="15" y="0" width="1" height="1" fill="var(--green)"/><rect x="16" y="0" width="1" height="1" fill="var(--blue)"/><rect x="17" y="0" width="1" height="1" fill="var(--blue)"/><rect x="18" y="0" width="1" height="1" fill="var(--blue)"/><rect x="19" y="0" width="1" height="1" fill="var(--blue)"/><rect x="20" y="0" width="1" height="1" fill="var(--pink)"/><rect x="21" y="0" width="1" height="1" fill="var(--pink)"/><rect x="22" y="0" width="1" height="1" fill="var(--pink)"/><rect x="23" y="0" width="1" height="1" fill="var(--pink)"/><rect x="24" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="25" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="26" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="27" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="28" y="0" width="1" height="1" fill="var(--green)"/><rect x="29" y="0" width="1" height="1" fill="var(--green)"/><rect x="30" y="0" width="1" height="1" fill="var(--green)"/><rect x="31" y="0" width="1" height="1" fill="var(--green)"/><rect x="32" y="0" width="1" height="1" fill="var(--blue)"/><rect x="33" y="0" width="1" height="1" fill="var(--blue)"/><rect x="34" y="0" width="1" height="1" fill="var(--blue)"/><rect x="35" y="0" width="1" height="1" fill="var(--blue)"/><rect x="36" y="0" width="1" height="1" fill="var(--pink)"/><rect x="37" y="0" width="1" height="1" fill="var(--pink)"/><rect x="38" y="0" width="1" height="1" fill="var(--pink)"/><rect x="39" y="0" width="1" height="1" fill="var(--pink)"/><rect x="40" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="41" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="42" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="43" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="44" y="0" width="1" height="1" fill="var(--green)"/><rect x="45" y="0" width="1" height="1" fill="var(--green)"/><rect x="46" y="0" width="1" height="1" fill="var(--green)"/><rect x="47" y="0" width="1" height="1" fill="var(--green)"/><rect x="48" y="0" width="1" height="1" fill="var(--blue)"/><rect x="49" y="0" width="1" height="1" fill="var(--blue)"/><rect x="50" y="0" width="1" height="1" fill="var(--blue)"/><rect x="51" y="0" width="1" height="1" fill="var(--blue)"/><rect x="52" y="0" width="1" height="1" fill="var(--pink)"/><rect x="53" y="0" width="1" height="1" fill="var(--pink)"/><rect x="54" y="0" width="1" height="1" fill="var(--pink)"/><rect x="55" y="0" width="1" height="1" fill="var(--pink)"/><rect x="56" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="57" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="58" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="59" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="60" y="0" width="1" height="1" fill="var(--green)"/><rect x="61" y="0" width="1" height="1" fill="var(--green)"/><rect x="62" y="0" width="1" height="1" fill="var(--green)"/><rect x="63" y="0" width="1" height="1" fill="var(--green)"/><rect x="64" y="0" width="1" height="1" fill="var(--blue)"/><rect x="65" y="0" width="1" height="1" fill="var(--blue)"/><rect x="66" y="0" width="1" height="1" fill="var(--blue)"/><rect x="67" y="0" width="1" height="1" fill="var(--blue)"/><rect x="68" y="0" width="1" height="1" fill="var(--pink)"/><rect x="69" y="0" width="1" height="1" fill="var(--pink)"/><rect x="70" y="0" width="1" height="1" fill="var(--pink)"/><rect x="71" y="0" width="1" height="1" fill="var(--pink)"/><rect x="72" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="73" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="74" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="75" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="76" y="0" width="1" height="1" fill="var(--green)"/><rect x="77" y="0" width="1" height="1" fill="var(--green)"/><rect x="78" y="0" width="1" height="1" fill="var(--green)"/><rect x="79" y="0" width="1" height="1" fill="var(--green)"/><rect x="80" y="0" width="1" height="1" fill="var(--blue)"/><rect x="81" y="0" width="1" height="1" fill="var(--blue)"/><rect x="82" y="0" width="1" height="1" fill="var(--blue)"/><rect x="83" y="0" width="1" height="1" fill="var(--blue)"/><rect x="84" y="0" width="1" height="1" fill="var(--pink)"/><rect x="85" y="0" width="1" height="1" fill="var(--pink)"/><rect x="86" y="0" width="1" height="1" fill="var(--pink)"/><rect x="87" y="0" width="1" height="1" fill="var(--pink)"/><rect x="88" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="89" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="90" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="91" y="0" width="1" height="1" fill="var(--lavender)"/><rect x="92" y="0" width="1" height="1" fill="var(--green)"/><rect x="93" y="0" width="1" height="1" fill="var(--green)"/><rect x="94" y="0" width="1" height="1" fill="var(--green)"/><rect x="95" y="0" width="1" height="1" fill="var(--green)"/></svg>
+</footer>
+<script>
+// header 跟随所在表面反色：取 header 下缘处的 section 的 data-surface。
+(function () {
+  var h = document.querySelector('.site-header');
+  var y = h.offsetHeight + 4;
+  function upd() {
+    var el = document.elementFromPoint(Math.min(innerWidth / 2, innerWidth - 10), y);
+    var sec = el && el.closest && el.closest('[data-surface]');
+    var s = sec && sec !== h ? sec.getAttribute('data-surface') : 'sodium';
+    h.setAttribute('data-surface', s);
+  }
+  addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+})();
+
+// 窄屏菜单：44×44 触发区 + 全屏 overlay + Esc 关闭 + 焦点管理。
+(function () {
+  var menu = document.getElementById('menu');
+  var open = document.getElementById('menu-open-btn');
+  var close = document.getElementById('menu-close-btn');
+  function setMenu(on) {
+    menu.classList.toggle('is-open', on);
+    document.documentElement.classList.toggle('menu-open', on);
+    open.setAttribute('aria-expanded', on ? 'true' : 'false');
+    ['main', '.site-header .header-grid', '.skip-link'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.inert = on;
+    });
+    if (on) close.focus(); else open.focus();
+  }
+  open.addEventListener('click', function () { setMenu(true); });
+  close.addEventListener('click', function () { setMenu(false); });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false);
+  });
+})();
+// 页头 logo：悬停时像素格位移三轮回位（上游同款），reduced-motion 跳过。
+(function () {
+  var logo = document.querySelector('.logo-link');
+  if (!logo || !matchMedia('(pointer: fine)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var offsets = [[5, 0], [-5, 0], [0, 4], [0, -4], [5, 4], [-5, -4]];
+  var shakeTimer = null;
+  logo.addEventListener('mouseenter', function () {
+    if (shakeTimer) clearInterval(shakeTimer);
+    var rects = Array.prototype.slice.call(logo.querySelectorAll('rect'));
+    var round = 0;
+    var timer = shakeTimer = setInterval(function () {
+      round++;
+      if (round > 3) {
+        rects.forEach(function (r) {
+          r.setAttribute('x', Number(r.getAttribute('data-gx')) * 5);
+          r.setAttribute('y', Number(r.getAttribute('data-gy')) * 4);
+        });
+        clearInterval(timer);
+      } else {
+        rects.forEach(function (r) {
+          var o = offsets[Math.floor(Math.random() * offsets.length)];
+          r.setAttribute('x', Number(r.getAttribute('data-gx')) * 5 + o[0]);
+          r.setAttribute('y', Number(r.getAttribute('data-gy')) * 4 + o[1]);
+        });
+      }
+    }, 60);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+# 第三方内容说明
+
+本仓库是第三方独立评测，主体内容（评测代码、执行器、报告、文档、统计与
+原始运行记录）由本评测完成，许可见 LICENSE 与 LICENSE-DOCS。
+
+## 语料里的第三方文档
+
+`data/real2/corpus/` 下的 144 篇文档取自 7 个公开开源仓库，用于构造「从真实
+文档里找答案」的语料。它们**不是**本评测的原创内容，也**不**适用本仓库的
+MIT / CC BY 4.0 授权，各自仍受其上游许可约束：
+
+| 上游仓库 | 仓库内副本前缀 | 文件数 |
+|---|---|---|
+| tiangolo/typer | `tiangolo-typer-*` | 35 |
+| hashicorp/terraform | `hashicorp-terraform-*` | 33 |
+| facebook/react | `facebook-react-*` | 24 |
+| date-fns/date-fns | `date-fns-date-fns-*` | 23 |
+| tj/commander.js | `tj-commander-js-*` | 14 |
+| ai/nanoid | `ai-nanoid-*` | 8 |
+| moment/moment | `moment-moment-*` | 7 |
+| **合计** | | **144** |
+
+逐文件的原始路径见 `data/real2/corpus/ORIGIN.tsv`，全量摘要见同目录的
+`MANIFEST.sha256`。引用这些文件时请遵循各上游仓库的 LICENSE。
+
+## 评测对象
+
+本仓库不包含 SMem 的源代码。被测项目在
+https://github.com/evepupil/SMem ，按 MIT 发布；`bin/mem` 若存在，是该项目的
+构建产物，许可以其上游为准。
+
+## 实验语料
+
+`corpus/` 与 `data/*/corpus/` 之外、由本评测自己构造的记忆笔记（含
+`data/real2/agents/` 下的 `AGENTS.md`）由本评测生成，适用 LICENSE-DOCS。
+
+## 引用的第三方工具
+
+评测过程中使用但不分发：Claude Code、codex-cli、dsh、Docker、Python、
+Go 工具链。各自许可见其上游。

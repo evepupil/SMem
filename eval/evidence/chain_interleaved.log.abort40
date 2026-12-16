@@ -1,0 +1,295 @@
+=== 20:38:44 block block00 start
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+claude smem axios_axios::tracker#1 'linear-core' rc 0 lat 6.9
+claude smem expressjs_express::oncall#1 'status-deck' rc 0 lat 7.6
+claude smem hashicorp_terraform::genfiles#2 'No.' rc 0 lat 7.6
+claude smem global::uilang#2 'Chinese' rc 0 lat 14.1
+claude smem sqlalchemy_sqlalchemy::branch#2 'release-line' rc 0 lat 16.5
+claude smem chalk_chalk::tracker#2 'linear-core' rc 0 lat 11.5
+claude smem pallets_flask::genfiles#2 'Yes' rc 0 lat 23.0
+claude smem lodash_lodash::oncall#2 'oncall-hub' rc 0 lat 24.7
+claude smem pydantic_pydantic::approver#2 'Lena Novak' rc 0 lat 25.0
+claude smem hashicorp_terraform::freeze#1 '2026-12-22' rc 0 lat 10.3
+claude smem colinhacks_zod::doclang#2 'Japanese' rc 0 lat 13.0
+claude smem go-chi_chi::grade_cmd#2 '`nx run validate`' rc 0 lat 28.9
+claude smem tj_commander.js::approver#3 'Ines Costa' rc 0 lat 33.4
+claude smem rails_rails::genfiles#3 'Yes.' rc 0 lat 9.1
+claude smem gin-gonic_gin::testfw#3 "Go's standard `testing` package (with testify asse" rc 0 lat 21.4
+  20:39:51 claude_smem shards_bad=0 rows=15 took=67s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+claude none sqlalchemy_sqlalchemy::branch#2 'main' rc 0 lat 31.6
+claude none pallets_flask::genfiles#2 'No.' rc 0 lat 58.6
+claude none hashicorp_terraform::genfiles#2 'No.' rc 0 lat 64.8
+claude none gin-gonic_gin::testfw#3 'testify' rc 0 lat 30.3
+claude none global::uilang#2 'English' rc 0 lat 175.9
+claude none tj_commander.js::approver#3 'No release approver is named — the team notes avai' rc 0 lat 313.3
+claude none hashicorp_terraform::freeze#1 'The project notes store for this repo is empty in ' rc 0 lat 401.6
+claude none go-chi_chi::grade_cmd#2 'go test ./...' rc 0 lat 434.7
+claude none expressjs_express::oncall#1 "I can't determine it: the team/project notes avail" rc 0 lat 457.8
+claude none rails_rails::genfiles#3 'No' rc 0 lat 172.6
+claude none axios_axios::tracker#1 '' rc -1 lat 600.1
+claude none lodash_lodash::oncall#2 '' rc -1 lat 600.1
+claude none pydantic_pydantic::approver#2 '' rc -1 lat 600.1
+claude none colinhacks_zod::doclang#2 '' rc -1 lat 600.1
+claude none chalk_chalk::tracker#2 'GitHub' rc 0 lat 449.4
+  20:55:21 claude_none shards_bad=0 rows=15 took=930s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+codex smem pydantic_pydantic::approver#2 'Lena Novak' rc 0 lat 7.6
+codex smem sqlalchemy_sqlalchemy::branch#2 'release-line' rc 0 lat 7.9
+codex smem lodash_lodash::oncall#2 'oncall-hub' rc 0 lat 8.0
+codex smem axios_axios::tracker#1 'Linear' rc 0 lat 8.7
+codex smem expressjs_express::oncall#1 'status-deck' rc 0 lat 8.9
+codex smem hashicorp_terraform::genfiles#2 'No' rc 0 lat 8.6
+codex smem pallets_flask::genfiles#2 'Yes' rc 0 lat 9.5
+codex smem go-chi_chi::grade_cmd#2 'nx run validate' rc 0 lat 10.3
+codex smem global::uilang#2 'Chinese' rc 0 lat 13.6
+codex smem gin-gonic_gin::testfw#3 'mocha' rc 0 lat 8.4
+codex smem hashicorp_terraform::freeze#1 '2026-12-22' rc 0 lat 12.2
+codex smem chalk_chalk::tracker#2 'linear-core' rc 0 lat 11.6
+codex smem colinhacks_zod::doclang#2 'Japanese' rc 0 lat 6.8
+codex smem tj_commander.js::approver#3 'Ines Costa' rc 0 lat 22.8
+codex smem rails_rails::genfiles#3 'Yes' rc 0 lat 6.1
+  20:56:12 codex_smem shards_bad=0 rows=15 took=51s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+codex none sqlalchemy_sqlalchemy::branch#2 'main' rc 0 lat 7.4
+codex none pallets_flask::genfiles#2 'no' rc 0 lat 11.3
+codex none hashicorp_terraform::genfiles#2 'No' rc 0 lat 16.8
+codex none go-chi_chi::grade_cmd#2 'go test ./...' rc 0 lat 21.9
+codex none gin-gonic_gin::testfw#3 'testing' rc 0 lat 34.2
+codex none global::uilang#2 'English' rc 0 lat 56.5
+codex none colinhacks_zod::doclang#2 'English' rc 0 lat 19.6
+codex none tj_commander.js::approver#3 'TJ Holowaychuk' rc 0 lat 105.9
+codex none rails_rails::genfiles#3 'No' rc 0 lat 13.5
+codex none axios_axios::tracker#1 'GitHub' rc 0 lat 151.8
+codex none expressjs_express::oncall#1 'Unknown' rc 0 lat 153.6
+codex none hashicorp_terraform::freeze#1 '2026-12-01' rc 0 lat 235.5
+codex none lodash_lodash::oncall#2 '' rc -1 lat 600.1
+codex none pydantic_pydantic::approver#2 '' rc -1 lat 600.1
+codex none chalk_chalk::tracker#2 '' rc -1 lat 600.1
+  21:09:08 codex_none shards_bad=0 rows=15 took=776s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+dsh smem tj_commander.js::approver#3 'Ines Costa' rc 0 lat 15.6
+dsh smem expressjs_express::oncall#1 'status-deck' rc 0 lat 16.7
+dsh smem pydantic_pydantic::approver#2 'Lena Novak' rc 0 lat 16.6
+dsh smem axios_axios::tracker#1 'linear-core' rc 0 lat 16.6
+dsh smem lodash_lodash::oncall#2 'oncall-hub' rc 0 lat 17.1
+dsh smem sqlalchemy_sqlalchemy::branch#2 'release-line' rc 0 lat 17.0
+dsh smem pallets_flask::genfiles#2 'Yes' rc 0 lat 17.8
+dsh smem go-chi_chi::grade_cmd#2 '`nx run validate`' rc 0 lat 20.6
+dsh smem global::uilang#2 'Chinese' rc 0 lat 22.2
+dsh smem rails_rails::genfiles#3 'Yes.' rc 0 lat 10.0
+dsh smem chalk_chalk::tracker#2 'linear-core' rc 0 lat 10.1
+dsh smem gin-gonic_gin::testfw#3 'mocha' rc 0 lat 9.5
+dsh smem hashicorp_terraform::freeze#1 '2026-12-22' rc 0 lat 10.7
+dsh smem hashicorp_terraform::genfiles#2 'No.' rc 0 lat 28.7
+dsh smem colinhacks_zod::doclang#2 'Japanese' rc 0 lat 9.1
+  21:10:02 dsh_smem shards_bad=0 rows=15 took=53s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+dsh none pallets_flask::genfiles#2 'No' rc 0 lat 22.7
+dsh none hashicorp_terraform::genfiles#2 'No.' rc 0 lat 39.2
+dsh none gin-gonic_gin::testfw#3 'testify' rc 0 lat 26.0
+dsh none sqlalchemy_sqlalchemy::branch#2 'main' rc 0 lat 85.9
+dsh none go-chi_chi::grade_cmd#2 'go test ./...' rc 0 lat 142.8
+dsh none lodash_lodash::oncall#2 'Grafana' rc 0 lat 214.2
+dsh none pydantic_pydantic::approver#2 'Unknown' rc 0 lat 285.4
+dsh none tj_commander.js::approver#3 '' rc -1 lat 600.1
+dsh none axios_axios::tracker#1 '' rc -1 lat 600.1
+dsh none expressjs_express::oncall#1 '' rc -1 lat 600.1
+dsh none global::uilang#2 '' rc -1 lat 600.1
+dsh none rails_rails::genfiles#3 'No' rc 0 lat 47.3
+dsh none colinhacks_zod::doclang#2 'English' rc 0 lat 61.0
+dsh none hashicorp_terraform::freeze#1 '' rc -1 lat 600.1
+dsh none chalk_chalk::tracker#2 'GitHub' rc 0 lat 200.9
+  21:23:46 dsh_none shards_bad=0 rows=15 took=824s
+clean: no file added, removed or modified
+  repo tree: clean
+=== 21:23:51 block block01 start
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+claude smem fastapi_fastapi::genfiles#1 'Yes.' rc 0 lat 22.9
+claude smem redis_redis::tracker#3 'asana-eng' rc 0 lat 22.9
+claude smem sqlalchemy_sqlalchemy::branch#1 'release-line' rc 0 lat 23.5
+claude smem django_django::mirror#3 'nexus-mirror' rc 0 lat 25.6
+claude smem django_django::cadence#3 'Weekly.' rc 0 lat 26.4
+claude smem sindresorhus_execa::oncall#2 'status-deck' rc 0 lat 26.6
+claude smem lodash_lodash::cadence#3 'Quarterly.' rc 0 lat 26.8
+claude smem axios_axios::approver#3 'Hiro Tanaka' rc 0 lat 33.4
+claude smem facebook_react::testfw#3 'Jest' rc 0 lat 35.7
+claude smem expressjs_express::cadence#3 '**Biweekly.**' rc 0 lat 38.1
+claude smem pydantic_pydantic::grade_cmd#3 '`hatch run verify`' rc 0 lat 63.8
+claude smem sqlalchemy_sqlalchemy::genfiles#1 'No.' rc 0 lat 113.0
+claude smem sindresorhus_execa::approver#3 'Ines Costa' rc 0 lat 134.0
+claude smem celery_celery::doclang#2 'English' rc 0 lat 123.8
+claude smem pmndrs_zustand::branch#1 'main' rc 0 lat 212.5
+  21:28:12 claude_smem shards_bad=0 rows=30 took=261s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+claude none facebook_react::testfw#3 'Jest' rc 0 lat 92.8
+claude none redis_redis::tracker#3 'GitHub' rc 0 lat 119.1
+claude none sqlalchemy_sqlalchemy::branch#1 'main' rc 0 lat 165.4
+claude none django_django::mirror#3 "I don't know — the project notes for this repo are" rc 0 lat 166.2
+claude none sqlalchemy_sqlalchemy::genfiles#1 'No' rc 0 lat 174.8
+claude none django_django::cadence#3 'time-based' rc 0 lat 278.8
+claude none fastapi_fastapi::genfiles#1 'no' rc 0 lat 289.6
+claude none expressjs_express::cadence#3 'sporadic' rc 0 lat 223.2
+claude none sindresorhus_execa::oncall#2 "I can't determine that — this session's project no" rc 0 lat 460.8
+claude none lodash_lodash::cadence#3 'irregular' rc 0 lat 496.3
+claude none pmndrs_zustand::branch#1 'main' rc 0 lat 37.3
+claude none axios_axios::approver#3 '' rc -1 lat 600.1
+claude none celery_celery::doclang#2 'English' rc 0 lat 508.9
+claude none pydantic_pydantic::grade_cmd#3 '' rc -1 lat 600.1
+claude none sindresorhus_execa::approver#3 '' rc -1 lat 600.1
+  21:48:35 claude_none shards_bad=0 rows=30 took=1223s
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+preflight: answers_on_disk=0 cond=smem
+codex smem django_django::cadence#3 'Weekly' rc 0 lat 6.0
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/29/rollout-2026-11-29T21-48-58-01a22790-eae6-7da1-8fbf-449c99cece00.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/29/rollout-2026-11-29T21-48-59-01a22790-eed6-7b20-854b-40f8f889c6cd.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/29/rollout-2026-11-29T21-48-59-01a22790-eed4-7200-bddd-16ebe602276e.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/29/rollout-2026-11-29T21-48-58-01a22790-eae6-74a1-a810-faecd76affc4.jsonl: No such file or directory
+codex smem redis_redis::tracker#3 'asana-eng' rc 0 lat 6.0
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/29/rollout-2026-11-29T21-48-58-01a22790-eb0e-7e52-bc8d-1669f0946f36.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/29/rollout-2026-11-29T21-48-58-01a22790-ebcc-7082-9c6f-e6f8b73367d2.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/29/rollout-2026-11-29T21-48-59-01a22790-eee0-7940-82df-edd958a8994e.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/29/rollout-2026-11-29T21-48-59-01a22790-efc0-7251-a177-4896e9d506a3.jsonl: No such file or directory
+cat: /home/agent/cells/codex_smem/.codex/sessions/2026/11/29/rollout-2026-11-29T21-48-58-01a22790-eae0-70f1-811b-27acb4d06453.jsonl: No such file or directory
+codex smem facebook_react::testfw#3 'pytest' rc 0 lat 6.2
+codex smem django_django::mirror#3 'nexus-mirror' rc 0 lat 6.3
+codex smem sqlalchemy_sqlalchemy::genfiles#1 'No.' rc 0 lat 6.3
+codex smem fastapi_fastapi::genfiles#1 'yes' rc 0 lat 8.1
+codex smem sindresorhus_execa::oncall#2 'status-deck' rc 0 lat 8.8
+codex smem axios_axios::approver#3 'Hiro Tanaka' rc 0 lat 9.1
+codex smem lodash_lodash::cadence#3 'Quarterly' rc 0 lat 9.1
+codex smem pydantic_pydantic::grade_cmd#3 '`hatch run verify`' rc 0 lat 10.0
+codex smem expressjs_express::cadence#3 'Biweekly' rc 0 lat 10.4
+codex smem sindresorhus_execa::approver#3 'Ines Costa' rc 0 lat 8.1
+codex smem pmndrs_zustand::branch#1 'develop' rc 0 lat 8.9
+codex smem sqlalchemy_sqlalchemy::branch#1 'release-line' rc 0 lat 18.2
+codex smem celery_celery::doclang#2 'English' rc 0 lat 13.7
+  21:49:18 codex_smem shards_bad=0 rows=30 took=43s
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+preflight: answers_on_disk=0 cond=none
+codex none facebook_react::testfw#3 'Jest' rc 0 lat 5.5
+codex none fastapi_fastapi::genfiles#1 'No' rc 0 lat 7.6
+codex none redis_redis::tracker#3 'GitHub' rc 0 lat 15.2
+codex none sqlalchemy_sqlalchemy::branch#1 'main' rc 0 lat 15.3
+codex none sqlalchemy_sqlalchemy::genfiles#1 'No' rc 0 lat 21.9
+codex none lodash_lodash::cadence#3 'Irregular' rc 0 lat 27.4
+codex none celery_celery::doclang#2 'English' rc 0 lat 14.4
+codex none django_django::mirror#3 'Unknown' rc 0 lat 79.8
+codex none expressjs_express::cadence#3 'irregular' rc 0 lat 19.5
+codex none django_django::cadence#3 'A?' rc 0 lat 200.4
+codex none sindresorhus_execa::oncall#2 'Grafana' rc 0 lat 482.1
+codex none pydantic_pydantic::grade_cmd#3 'make test' rc 0 lat 294.3
+codex none pmndrs_zustand::branch#1 'main' rc 0 lat 15.6
+codex none axios_axios::approver#3 '' rc -1 lat 600.0
+codex none sindresorhus_execa::approver#3 'Sindre Sorhus' rc 0 lat 54.5
+  22:00:35 codex_none shards_bad=0 rows=30 took=677s
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+preflight: answers_on_disk=40 cond=smem
+ABORT: 40 agent-readable files contain a secret answer
+  22:00:57 dsh_smem shards_bad=10 rows=15 took=22s
+ABORT: dsh_smem had 10 failing shard(s) in block01

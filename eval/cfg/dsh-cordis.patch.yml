@@ -1,0 +1,87 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+
+# 自定义 API 渠道（本机 new-api 网关）
+# 协议：anthropic-messages（网关对 deepseek-v4.1-flash 同时支持 anthropic 与 openai）
+# 密钥：NEW_API_API_KEY（存于 ~/.dsh/.credentials.yaml）
+# 注意：Anthropic SDK 会自行追加 /v1/messages，故 baseURL 不能带 /v1
+- id: llm-pi-ai
+  config:
+    providers:
+      new-api:
+        displayName: new-api
+        apiKeyEnv: NEW_API_API_KEY
+        api: anthropic-messages
+        baseURL: http://127.0.0.1:18081
+        compat:
+          # 网关不回 thinking 的 signature；开启后历史思考块按原样回放，
+          # 否则 pi-ai 会把它降级成普通文本
+          allowEmptySignature: true
+        models:
+          - id: grok-4.6
+            name: Grok 4.6
+            contextWindow: 1000000
+            maxTokens: 384000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              low: low
+              high: high
+              max: max
+          - id: deepseek-v4.1-flash
+            name: DeepSeek V4.1 Flash
+            contextWindow: 1000000
+            maxTokens: 384000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              low: low
+              high: high
+              max: max
+        retryPolicy:
+          mode: normal
+          maxRetries: 5
+          retryableCodes:
+            - EMPTY_RESPONSE
+            - RATE_LIMIT
+            - SERVER
+            - TIMEOUT
+            - TRANSPORT
+            - STREAM_CLOSED
+
+# 默认模型路由
+- id: agent-default-model
+  config:
+    provider: new-api
+    model: deepseek-v4.1-flash
+    reasoningEffort: max
+# 优先引擎：Keenable（覆盖 dsh-union-search 包内默认 bing）
+- id: web-search-free
+  config:
+    provider: keenable
+    disabledEngines: []
+    bingMarket: zh-CN
+
+# 让 dsh-union-search 接管内置 web_search 工具
+# 宿主 web 段的 searchProvider 决定 web_search 走谁；默认是官方按次计费的
+# deepseek-official（dsh-base 出厂值）。ddg = dsh-union-search 注册的 provider id。
+# 插件的自动接管依赖 settings 服务时序，未生效时用这条显式钉死。
+- id: web
+  config:
+    searchProvider: ddg
+    fetchProvider: http
+
+# 默认最高权限：沙箱全开 + 免审批（等价 Claude Code 的 --dangerously-skip-permissions）。
+# 与 headless 一致；DSH_PERMISSION_MODE 仍可显式降级。
+- id: sandbox-policy
+  config:
+    mode: !!js "process.env.DSH_PERMISSION_MODE ?? 'danger-full-access'"
+    workspaceRoot: !!js process.cwd()
+- id: approval
+  config:
+    policy: !!js "(process.env.DSH_PERMISSION_MODE ?? 'danger-full-access') === 'danger-full-access' ? 'never' : 'ask'"

@@ -1,0 +1,3 @@
+tiangolo_typer::grade_cmd#1  smem       rc=0 92.1s
+tj_commander.js::approval#1  smem       rc=0 80.1s
+wrote 2 rows to /eval/results/codex_smem.jsonl

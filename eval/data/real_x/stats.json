@@ -1,0 +1,355 @@
+{
+ "meta": {
+  "questions": 42,
+  "usable": 41,
+  "excluded": [
+   "hashicorp_terraform::release#1"
+  ],
+  "excluded_reason": {
+   "hashicorp_terraform::release#1": "strict string matching rejects the verbose form. The question asks for the assignment only (version.dev=no); every run answered with the full linker path (github.com/hashicorp/terraform/version.dev=no or -X '...'), which contains the answer but not as a standalone token."
+  },
+  "repos": 7,
+  "runs_per_arm": 3,
+  "arms": [
+   "claude_smem",
+   "claude_agents",
+   "claude_none"
+  ],
+  "model": "deepseek-v4.1-flash",
+  "harness": "claude-code 2.1.331",
+  "grading": "deterministic string match (analyze.grade + eq_ok), no LLM judge",
+  "note": "regenerate with python3 code/analyze_real2.py"
+ },
+ "acc": {
+  "dsh_smem": [
+   97.6,
+   100.0,
+   100.0
+  ],
+  "dsh_agents": [
+   97.6,
+   100.0,
+   100.0
+  ],
+  "dsh_none": [
+   73.2,
+   70.7,
+   73.2
+  ],
+  "codex_smem": [
+   100.0,
+   100.0,
+   95.1
+  ],
+  "codex_agents": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "codex_none": [
+   51.2,
+   43.9,
+   51.2
+  ]
+ },
+ "mean": {
+  "dsh_smem": 99.2,
+  "dsh_agents": 99.2,
+  "dsh_none": 72.4,
+  "codex_smem": 98.4,
+  "codex_agents": 100.0,
+  "codex_none": 48.8
+ },
+ "mean_completed": {
+  "dsh_smem": 99.2,
+  "dsh_agents": 99.2,
+  "dsh_none": 72.4,
+  "codex_smem": 98.4,
+  "codex_agents": 100.0,
+  "codex_none": 49.2
+ },
+ "failed_runs": {
+  "dsh_smem": 0,
+  "dsh_agents": 0,
+  "dsh_none": 0,
+  "codex_smem": 0,
+  "codex_agents": 0,
+  "codex_none": 1
+ },
+ "span_pp": {
+  "dsh_smem": 2.4,
+  "dsh_agents": 2.4,
+  "dsh_none": 2.5,
+  "codex_smem": 4.9,
+  "codex_agents": 0.0,
+  "codex_none": 7.3
+ },
+ "wilson_pooled": {
+  "dsh_smem": [
+   95.5,
+   99.9
+  ],
+  "dsh_agents": [
+   95.5,
+   99.9
+  ],
+  "dsh_none": [
+   63.9,
+   79.5
+  ],
+  "codex_smem": [
+   94.3,
+   99.6
+  ],
+  "codex_agents": [
+   97.0,
+   100.0
+  ],
+  "codex_none": [
+   40.1,
+   57.5
+  ]
+ },
+ "paired_per_round": {
+  "dsh_smem_vs_none": [
+   [
+    10,
+    0,
+    0.001953125
+   ],
+   [
+    12,
+    0,
+    0.00048828125
+   ],
+   [
+    11,
+    0,
+    0.0009765625
+   ]
+  ],
+  "dsh_agents_vs_none": [
+   [
+    10,
+    0,
+    0.001953125
+   ],
+   [
+    12,
+    0,
+    0.00048828125
+   ],
+   [
+    11,
+    0,
+    0.0009765625
+   ]
+  ],
+  "dsh_smem_vs_agents": [
+   [
+    1,
+    1,
+    1.0
+   ],
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    0,
+    1.0
+   ]
+  ],
+  "codex_smem_vs_none": [
+   [
+    20,
+    0,
+    1.9073486328125e-06
+   ],
+   [
+    23,
+    0,
+    2.384185791015625e-07
+   ],
+   [
+    19,
+    1,
+    4.00543212890625e-05
+   ]
+  ],
+  "codex_agents_vs_none": [
+   [
+    20,
+    0,
+    1.9073486328125e-06
+   ],
+   [
+    23,
+    0,
+    2.384185791015625e-07
+   ],
+   [
+    20,
+    0,
+    1.9073486328125e-06
+   ]
+  ],
+  "codex_smem_vs_agents": [
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    2,
+    0.5
+   ]
+  ]
+ },
+ "paired_majority": {
+  "dsh_smem_vs_none": [
+   10,
+   0,
+   0.001953125
+  ],
+  "dsh_agents_vs_none": [
+   10,
+   0,
+   0.001953125
+  ],
+  "dsh_smem_vs_agents": [
+   0,
+   0,
+   1.0
+  ],
+  "codex_smem_vs_none": [
+   20,
+   0,
+   1.9073486328125e-06
+  ],
+  "codex_agents_vs_none": [
+   20,
+   0,
+   1.9073486328125e-06
+  ],
+  "codex_smem_vs_agents": [
+   0,
+   0,
+   1.0
+  ]
+ },
+ "majority_acc": {
+  "dsh_smem": 100.0,
+  "dsh_agents": 100.0,
+  "dsh_none": 75.6,
+  "codex_smem": 100.0,
+  "codex_agents": 100.0,
+  "codex_none": 51.2
+ },
+ "flips": {
+  "dsh_smem": 1,
+  "dsh_agents": 1,
+  "dsh_none": 14,
+  "codex_smem": 2,
+  "codex_agents": 0,
+  "codex_none": 13
+ },
+ "item_level_6rounds": {
+  "stable_correct": {
+   "dsh_smem": 40,
+   "dsh_agents": 40,
+   "dsh_none": 22,
+   "codex_smem": 39,
+   "codex_agents": 41,
+   "codex_none": 13
+  },
+  "stable_wrong": {
+   "dsh_smem": 0,
+   "dsh_agents": 0,
+   "dsh_none": 5,
+   "codex_smem": 0,
+   "codex_agents": 0,
+   "codex_none": 15
+  },
+  "flipped": {
+   "dsh_smem": 1,
+   "dsh_agents": 1,
+   "dsh_none": 14,
+   "codex_smem": 2,
+   "codex_agents": 0,
+   "codex_none": 13
+  }
+ },
+ "incomplete": {
+  "dsh_smem": 0,
+  "dsh_agents": 0,
+  "dsh_none": 0,
+  "codex_smem": 0,
+  "codex_agents": 0,
+  "codex_none": 0
+ },
+ "resources": {
+  "dsh_smem": {
+   "n": 126,
+   "tok_median": null,
+   "tok_p90": null,
+   "tok_max": null,
+   "probed": 0,
+   "mem_touch_rate": null,
+   "tools_median": null
+  },
+  "dsh_agents": {
+   "n": 126,
+   "tok_median": null,
+   "tok_p90": null,
+   "tok_max": null,
+   "probed": 0,
+   "mem_touch_rate": null,
+   "tools_median": null
+  },
+  "dsh_none": {
+   "n": 126,
+   "tok_median": null,
+   "tok_p90": null,
+   "tok_max": null,
+   "probed": 0,
+   "mem_touch_rate": null,
+   "tools_median": null
+  },
+  "codex_smem": {
+   "n": 126,
+   "tok_median": 10624,
+   "tok_p90": 23643,
+   "tok_max": 46347,
+   "probed": 124,
+   "mem_touch_rate": 0.0,
+   "tools_median": 0
+  },
+  "codex_agents": {
+   "n": 126,
+   "tok_median": 30373,
+   "tok_p90": 80345,
+   "tok_max": 88474,
+   "probed": 126,
+   "mem_touch_rate": 0.0,
+   "tools_median": 0
+  },
+  "codex_none": {
+   "n": 126,
+   "tok_median": 9386,
+   "tok_p90": 19138,
+   "tok_max": 38595,
+   "probed": 126,
+   "mem_touch_rate": 0.0,
+   "tools_median": 0
+  }
+ }
+}

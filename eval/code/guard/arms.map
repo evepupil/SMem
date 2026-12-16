@@ -1,0 +1,22 @@
+# One unix account per benchmark arm.
+#
+# Format: <arm-name> <uid> <gid> <home>
+#
+# These uids are deliberately NOT 1001-1006. On the reference host:
+#   1001 = agent     (owns every arm's HOME -> no isolation at all)
+#   1002 = memstore  (owns the memory store -> control arm reads the answers)
+# An earlier revision of iso-run.v3.sh used the 1001+offset range and would
+# have run the control arm as memstore. setup-arms.sh refuses to reuse an
+# existing uid, which is what surfaced the bug.
+#
+# The 61xxx range is chosen to be far from both and is asserted free at
+# install time.
+claude_smem 61001 61001 /home/arms/claude_smem
+claude_none 61002 61002 /home/arms/claude_none
+codex_smem  61003 61003 /home/arms/codex_smem
+codex_none  61004 61004 /home/arms/codex_none
+dsh_smem    61005 61005 /home/arms/dsh_smem
+dsh_none    61006 61006 /home/arms/dsh_none
+claude_agents 61007 61007 /home/arms/claude_agents
+codex_agents  61008 61008 /home/arms/codex_agents
+dsh_agents    61009 61009 /home/arms/dsh_agents

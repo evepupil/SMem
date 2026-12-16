@@ -1,0 +1,1 @@
+{"id": "date-fns_date-fns::metrics#1", "fid": "date-fns_date-fns::metrics#1", "repo": "date-fns_date-fns", "lang": "en", "cat": "metrics", "answer": "`npm run stats-size`", "rc": 0, "err": "[claude-code:unrecognized_model] {\"model\":\"deepseek-v4.1-flash\",\"query_source\":\"sdk\"}\n", "lat": 67.1, "tok": 161853}

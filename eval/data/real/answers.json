@@ -1,0 +1,74 @@
+{
+ "facebook_react::security#1": {
+  "answer": "facebook.com/whitehat"
+ },
+ "facebook_react::contrib#1": {
+  "answer": "reactjs.org/docs/how-to-contribute.html"
+ },
+ "moment_moment::mirror#1": {
+  "answer": "develop"
+ },
+ "moment_moment::contrib#1": {
+  "answer": "CLA"
+ },
+ "moment_moment::tracker#1": {
+  "answer": "jsfiddle.net"
+ },
+ "moment_moment::genfiles#1": {
+  "answer": "no"
+ },
+ "moment_moment::deps#1": {
+  "answer": "no"
+ },
+ "tj_commander.js::contrib#1": {
+  "answer": "no"
+ },
+ "tj_commander.js::security#1": {
+  "answer": "Tidelift"
+ },
+ "tj_commander.js::tracker#1": {
+  "answer": "issue"
+ },
+ "tiangolo_typer::approver#1": {
+  "answer": "tiangolo"
+ },
+ "tiangolo_typer::deps#1": {
+  "answer": "uv"
+ },
+ "tiangolo_typer::grade_cmd#1": {
+  "answer": "uv pip install -r requirements.txt"
+ },
+ "hashicorp_terraform::deps#1": {
+  "answer": "Go"
+ },
+ "hashicorp_terraform::release#1": {
+  "answer": "version.dev=no"
+ },
+ "hashicorp_terraform::release#2": {
+  "answer": "main.experimentsAllowed=yes"
+ },
+ "date-fns_date-fns::release#1": {
+  "answer": "latest release"
+ },
+ "date-fns_date-fns::security#1": {
+  "answer": "no"
+ },
+ "ai_nanoid::release#1": {
+  "answer": "3.x"
+ },
+ "date-fns_date-fns::deps#1": {
+  "answer": "pnpm"
+ },
+ "date-fns_date-fns::grade_cmd#1": {
+  "answer": "pnpm vitest run"
+ },
+ "ai_nanoid::style#1": {
+  "answer": "21"
+ },
+ "ai_nanoid::style#2": {
+  "answer": "A-Za-z0-9_-"
+ },
+ "hashicorp_terraform::ci#1": {
+  "answer": ".go-version"
+ }
+}

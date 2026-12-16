@@ -1,0 +1,50 @@
+{
+ "small": {
+  "claude_smem": {
+   "n": 147,
+   "ok": 137,
+   "acc": 93.19727891156462,
+   "tok_med": null,
+   "tok_sum": null
+  },
+  "claude_none": {
+   "n": 147,
+   "ok": 17,
+   "fail": 11,
+   "acc": 11.564625850340136,
+   "tok_med": null,
+   "tok_sum": null
+  },
+  "claude_agents": {
+   "n": 147,
+   "ok": 146,
+   "acc": 99.31972789115646,
+   "tok_med": null,
+   "tok_sum": null
+  }
+ },
+ "big": {
+  "claude_smem": {
+   "n": 147,
+   "ok": 140,
+   "acc": 95.23809523809524,
+   "tok_med": 117701,
+   "tok_sum": 22937783
+  },
+  "claude_none": {
+   "n": 147,
+   "ok": 13,
+   "fail": 15,
+   "acc": 8.843537414965986,
+   "tok_med": 404220.0,
+   "tok_sum": 136855406
+  },
+  "claude_agents": {
+   "n": 147,
+   "ok": 144,
+   "acc": 97.95918367346938,
+   "tok_med": 33318,
+   "tok_sum": 5094910
+  }
+ }
+}
